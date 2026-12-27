@@ -1,0 +1,202 @@
+(function(){
+  var reduz=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(v,dec){return dec?v.toFixed(1).replace('.',','):String(Math.round(v));}
+  function contar(el){
+    var alvo=parseFloat(el.getAttribute('data-conta')),dec=alvo%1!==0;
+    if(reduz){el.textContent=fmt(alvo,dec);return;}
+    var t0=null,dur=1100;
+    function passo(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur);k=1-Math.pow(1-k,3);el.textContent=fmt(alvo*k,dec);if(k<1)requestAnimationFrame(passo);}
+    requestAnimationFrame(passo);
+  }
+
+  // entrada suave e contadores
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});}
+  else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');
+        en.target.querySelectorAll('[data-conta]').forEach(contar);io.unobserve(en.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){io.observe(e);});
+  }
+
+  // cartão de resultados rotativo
+  var rot=document.getElementById('dado-rot');
+  if(rot){
+    var sls=rot.querySelectorAll('.dado-slide'),pts=rot.querySelectorAll('.dado-ponto'),i=0,DUR=5500,tm=null,inicio=0,resto=DUR;
+    function ir2(n){
+      sls[i].classList.remove('ativo');sls[i].setAttribute('aria-hidden','true');
+      i=(n+sls.length)%sls.length;
+      sls[i].classList.add('ativo');sls[i].removeAttribute('aria-hidden');
+      pts.forEach(function(p,k){p.classList.remove('ativo');p.classList.toggle('feito',k<i);p.removeAttribute('aria-current');
+        void p.offsetWidth;});
+      pts[i].classList.add('ativo');pts[i].setAttribute('aria-current','true');
+      if(!reduz)agendar(DUR);
+    }
+    function agendar(ms){clearTimeout(tm);resto=ms;inicio=Date.now();tm=setTimeout(function(){ir2(i+1);},ms);}
+    function pausar(){if(reduz)return;rot.classList.add('pausa');clearTimeout(tm);resto-=Date.now()-inicio;}
+    function retomar(){if(reduz)return;rot.classList.remove('pausa');agendar(Math.max(resto,300));}
+    pts.forEach(function(p,k){p.addEventListener('click',function(){ir2(k);});});
+    rot.addEventListener('mouseenter',pausar);rot.addEventListener('mouseleave',retomar);
+    rot.addEventListener('focusin',pausar);rot.addEventListener('focusout',retomar);
+    document.addEventListener('visibilitychange',function(){document.hidden?pausar():retomar();});
+    rot.style.setProperty('--dur',DUR+'ms');
+    if(!reduz)agendar(DUR);
+  }
+
+  // teste do Primeiro-Ministro
+  var ops=document.querySelectorAll('#jogo-pm .op');
+  ops.forEach(function(b){b.addEventListener('click',function(){
+    var certa=b.getAttribute('data-certa')==='1';
+    ops.forEach(function(x){x.disabled=true;
+      if(x.getAttribute('data-certa')==='1')x.classList.add('certa');
+      else if(x!==b)x.classList.add('apagada');});
+    if(!certa)b.classList.add('errada');
+    document.getElementById('pm-r').textContent=certa
+      ?'Resposta certa. No inquérito, só 18% dos jovens acertaram.'
+      :'O Primeiro-Ministro é nomeado pelo Presidente da República, depois de ouvir os partidos. No inquérito, só 18% dos jovens acertaram.';
+    var rev=document.querySelector('#jogo-pm .revela');rev.classList.add('aberta');
+    requestAnimationFrame(function(){rev.classList.add('in');});
+  });});
+
+  // botões de participação escolhem o assunto do formulário
+  var assunto=document.getElementById('assunto');
+  document.querySelectorAll('[data-assunto]').forEach(function(a){a.addEventListener('click',function(){
+    if(assunto)assunto.value=a.getAttribute('data-assunto');});});
+
+  function enviar(form,montar){
+    if(!form)return;
+    form.addEventListener('submit',function(e){
+      e.preventDefault();var d=new FormData(form),m=montar(d);
+      location.href='mailto:diogomatos.ps@gmail.com?subject='+encodeURIComponent(m[0])+'&body='+encodeURIComponent(m[1]);
+    });
+  }
+  enviar(document.getElementById('pedido'),function(d){
+    return [d.get('assunto')+': '+d.get('escola'),
+      'Olá Diogo,\n\n'+(d.get('msg')||'Gostaria de saber mais.')+'\n\nNome: '+d.get('nome')+'\nEscola ou entidade: '+d.get('escola')+'\nFunção: '+d.get('tipo')+'\nEmail: '+d.get('email')];
+  });
+  enviar(document.getElementById('pedido-dados'),function(d){
+    return ['Pedido de acesso à base de dados: Literacia Política',
+      'Olá Diogo,\n\nVenho pedir acesso à base de dados anonimizada do estudo "A Literacia Política dos Jovens Portugueses".\n\n'+
+      'Nome: '+d.get('nome')+'\nEmail: '+d.get('email')+'\nInstituição ou afiliação: '+d.get('instituicao')+'\nFinalidade: '+d.get('finalidade')+
+      '\n\nJustificação do pedido:\n'+d.get('justificacao')+'\n\nUtilização e divulgação prevista:\n'+d.get('uso')+
+      '\n\nComprometo-me a usar os dados apenas para a finalidade indicada, a não tentar identificar nenhum participante, a não partilhar a base de dados com terceiros e a citar o estudo em qualquer trabalho que resulte deste pedido.'];
+  });
+
+  /* ===== Agenda, mapa e depoimentos (dados em dados.js) ===== */
+  if(typeof PALESTRAS!=='undefined'){
+    var hoje=new Date();hoje.setHours(0,0,0,0);
+    function dt(x){var p=String(x.data||'').split('-');return new Date(+p[0],(+p[1]||1)-1,+p[2]||1);}
+    function norm(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();}
+    function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    var MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+    function dataLonga(d){return d.toLocaleDateString('pt-PT',{day:'numeric',month:'long',year:'numeric'});}
+    var validas=PALESTRAS.filter(function(x){return x&&x.data&&x.escola;});
+    var futuras=validas.filter(function(x){return dt(x)>=hoje;}).sort(function(a,b){return dt(a)-dt(b);});
+    var feitas=validas.filter(function(x){return dt(x)<hoje;}).sort(function(a,b){return dt(b)-dt(a);});
+
+    // agenda
+    var la=document.getElementById('lista-agenda'),av=document.getElementById('agenda-vazia');
+    if(la){
+      if(!futuras.length){la.hidden=true;av.hidden=false;}
+      else la.innerHTML=futuras.map(function(x){var d=dt(x);
+        return '<article class="evento"><div class="dia"><b>'+d.getDate()+'</b><span>'+MESES[d.getMonth()]+' '+d.getFullYear()+'</span></div>'+
+          '<div><h3>'+esc(x.escola)+'</h3><p>'+[x.publico,x.hora].filter(Boolean).map(esc).join(' · ')+'</p></div>'+
+          '<span class="local">'+esc(x.concelho)+'</span></article>';}).join('');
+    }
+
+    // agrupar visitas por concelho
+    var porConc={};
+    feitas.forEach(function(x){var k=norm(x.concelho);if(!k)return;
+      (porConc[k]=porConc[k]||{nome:x.concelho,palestras:[]}).palestras.push(x);});
+    function escolasDe(c){var vistas={},out=[];c.palestras.forEach(function(x){var k=norm(x.escola);if(!vistas[k]){vistas[k]=1;out.push(x);}});return out;}
+    var chaves=Object.keys(porConc).sort(function(a,b){return porConc[a].nome.localeCompare(porConc[b].nome,'pt');});
+    var nEsc=0;chaves.forEach(function(k){nEsc+=escolasDe(porConc[k]).length;});
+    var nc=document.getElementById('n-concelhos');
+    if(nc){nc.textContent=chaves.length;document.getElementById('n-escolas').textContent=nEsc;document.getElementById('n-palestras').textContent=feitas.length;}
+    function listaHTML(c){return '<ul class="lista-escolas">'+escolasDe(c).map(function(x){return '<li>'+esc(x.escola)+'<span>'+dataLonga(dt(x))+'</span></li>';}).join('')+'</ul>';}
+    var lv=document.getElementById('lista-visitas');
+    function renderLista(){
+      if(!lv)return;
+      lv.innerHTML=chaves.length?chaves.map(function(k){var c=porConc[k],n=escolasDe(c).length;
+        return '<details data-k="'+esc(k)+'"><summary>'+esc(c.nome)+'<span>'+n+(n===1?' escola':' escolas')+'</span></summary>'+listaHTML(c)+'</details>';}).join('')
+        :'<p class="mapa-vazio">O mapa começa a ser pintado com a primeira escola visitada.</p>';
+    }
+    renderLista();
+    var det=document.getElementById('mapa-detalhe');
+    function mostrar(k){var c=porConc[k];if(!c||!det)return;
+      det.innerHTML='<h3>'+esc(c.nome)+'</h3>'+listaHTML(c);
+      document.querySelectorAll('#mapa-svg path.sel').forEach(function(p){p.classList.remove('sel');});
+      var p=document.querySelector('#mapa-svg path[data-k="'+k+'"]');if(p)p.classList.add('sel');}
+
+    // o mapa só aparece depois da primeira escola visitada
+    var secMapa=document.getElementById('mapa');
+    if(feitas.length){
+      if(secMapa)secMapa.hidden=false;
+      var lm=document.getElementById('link-mapa');if(lm)lm.hidden=false;
+    }
+
+    // desenhar o mapa
+    var svgEl=document.getElementById('mapa-svg');
+    if(feitas.length&&svgEl&&window.d3){
+      var LOCAL='concelhos.geojson';
+      var DGT='https://infogeo.dgterritorio.gov.pt/arcgis/rest/services/Hosted/caop2025_municipios/FeatureServer/1005/query?where=1%3D1&outFields=municipio&outSR=4326&f=geojson&maxAllowableOffset=0.004&geometryPrecision=4';
+      d3.json(LOCAL).catch(function(){return d3.json(DGT);}).then(function(geo){
+        if(!geo||!geo.features||!geo.features.length)throw new Error('vazio');
+        var W=600,H=800;var svg=d3.select(svgEl).attr('viewBox','0 0 '+W+' '+H);
+        function nome(f){var p=f.properties||{};return p.municipio||p.Municipio||p.Concelho||p.concelho||p.NAME_2||'';}
+        function centro(f){return d3.geoCentroid(f);}
+        var cont=geo.features.filter(function(f){var c=centro(f);return c[0]>-10&&c[1]>36.8;});
+        var mad=geo.features.filter(function(f){var c=centro(f);return c[0]<-15&&c[0]>-18&&c[1]<34;});
+        var aco=geo.features.filter(function(f){var c=centro(f);return c[0]<-24;});
+        var encontrados={};
+        function desenhar(feats,proj,g){
+          var path=d3.geoPath(proj);
+          g.selectAll('path').data(feats).join('path').attr('class',function(f){var k=norm(nome(f));if(porConc[k]){encontrados[k]=1;porConc[k].nome=nome(f);}return 'conc'+(porConc[k]?' visitado':'');})
+            .attr('data-k',function(f){return norm(nome(f));}).attr('d',path)
+            .on('mousemove',function(ev,f){var dica=document.getElementById('mapa-dica'),r=svgEl.parentNode.getBoundingClientRect();
+              var c=porConc[norm(nome(f))];dica.textContent=nome(f)+(c?' · '+escolasDe(c).length+(escolasDe(c).length===1?' escola':' escolas'):'');
+              dica.style.left=(ev.clientX-r.left)+'px';dica.style.top=(ev.clientY-r.top)+'px';dica.hidden=false;})
+            .on('mouseleave',function(){document.getElementById('mapa-dica').hidden=true;})
+            .on('click',function(ev,f){mostrar(norm(nome(f)));});
+        }
+        var gC=svg.append('g');desenhar(cont,d3.geoMercator().fitExtent([[150,10],[W-10,H-10]],{type:'FeatureCollection',features:cont}),gC);
+        if(aco.length){svg.append('rect').attr('class','caixa-ilha').attr('x',10).attr('y',20).attr('width',150).attr('height',110);
+          svg.append('text').attr('class','rot-ilha').attr('x',16).attr('y',36).text('Açores');
+          desenhar(aco,d3.geoMercator().fitExtent([[18,42],[152,124]],{type:'FeatureCollection',features:aco}),svg.append('g'));}
+        if(mad.length){svg.append('rect').attr('class','caixa-ilha').attr('x',10).attr('y',150).attr('width',110).attr('height',80);
+          svg.append('text').attr('class','rot-ilha').attr('x',16).attr('y',166).text('Madeira');
+          desenhar(mad,d3.geoMercator().fitExtent([[18,172],[112,224]],{type:'FeatureCollection',features:mad}),svg.append('g'));}
+        chaves.sort(function(a,b){return porConc[a].nome.localeCompare(porConc[b].nome,'pt');});renderLista();
+        chaves.forEach(function(k){if(!encontrados[k])console.warn('Concelho não encontrado no mapa: "'+porConc[k].nome+'". Confirma o nome em dados.js.');});
+      }).catch(function(){svgEl.style.display='none';document.getElementById('mapa-erro').hidden=false;});
+    }
+    if(lv)lv.addEventListener('toggle',function(e){if(e.target.open)mostrar(e.target.getAttribute('data-k'));},true);
+  }
+
+  if(typeof DEPOIMENTOS!=='undefined'){
+    var ds=DEPOIMENTOS.filter(function(x){return x&&x.texto&&x.nome;}),sec=document.getElementById('depoimentos');
+    if(sec&&ds.length){
+      var e2=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+      document.getElementById('lista-depoimentos').innerHTML=ds.map(function(x){
+        return '<figure class="depoimento"><blockquote>“'+e2(x.texto)+'”</blockquote><figcaption><b>'+e2(x.nome)+'</b><span>'+[x.funcao,x.escola].filter(Boolean).map(e2).join(' · ')+'</span></figcaption></figure>';}).join('');
+      sec.hidden=false;
+    }
+  }
+
+  // menu móvel
+  var nav=document.getElementById('nav'),mb=document.querySelector('.menu-btn');
+  if(mb)mb.addEventListener('click',function(){var a=nav.classList.toggle('aberto');mb.setAttribute('aria-expanded',a);});
+  nav.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('aberto');mb&&mb.setAttribute('aria-expanded','false');});});
+
+  // progresso e secção atual
+  var prog=document.getElementById('progresso');
+  var links=nav.querySelectorAll('ul a[href^="#"]'),alvos=[].map.call(links,function(a){return document.querySelector(a.getAttribute('href'));});
+  function scroll(){
+    var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    prog.style.transform='scaleX('+(h>0?y/h:0)+')';
+    var k=-1;alvos.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*.4)k=i;});
+    links.forEach(function(a,i){a.classList.toggle('atual',i===k);});
+  }
+  addEventListener('scroll',scroll,{passive:true});scroll();
+})();
