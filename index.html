@@ -63,19 +63,15 @@
         <div class="dado-slide ativo"><p class="grande">65,5%</p><p>dos jovens acredita que a escola não lhes ensina o suficiente sobre política.</p></div>
         <div class="dado-slide" aria-hidden="true"><p class="grande">3 em 4</p><p>jovens nunca leram a Constituição, nem sequer em parte. Quem a leu teve, em média, 77 pontos em 100. Quem não leu ficou nos 64.</p></div>
         <div class="dado-slide" aria-hidden="true"><p class="grande">31%</p><p>dos jovens acha que quem governa o país é o Presidente da República. Quem governa é o Governo, chefiado pelo Primeiro-Ministro.</p></div>
-        <div class="dado-slide" aria-hidden="true"><p class="grande">2 em 3</p><p>jovens acham que o Primeiro-Ministro é eleito. Na verdade, é nomeado pelo Presidente da República.</p></div>
-        <div class="dado-slide" aria-hidden="true"><p class="grande">56%</p><p>dos jovens acha que o Governo é eleito. Nas eleições legislativas elegemos os 230 deputados e é a partir deles que se forma o Governo.</p></div>
-        <div class="dado-slide" aria-hidden="true"><p class="grande">60%</p><p>dos jovens que já votaram também acham que o Primeiro-Ministro é eleito.</p></div>
+        <div class="dado-slide" aria-hidden="true"><p class="grande">56%</p><p>dos jovens acha que o Governo é eleito e 2 em 3 acham o mesmo do Primeiro-Ministro. Nas legislativas elegemos os 230 deputados e é a partir deles que se forma o Governo.</p></div>
         <div class="dado-slide" aria-hidden="true"><p class="grande">26%</p><p>dos jovens acertou nas perguntas sobre como se forma um Governo. Nas perguntas sobre impostos, foram 92%.</p></div>
       </div>
       <div class="dado-nav">
-        <button type="button" class="dado-ponto ativo" aria-label="Resultado 1 de 7" aria-current="true"><span></span></button>
-        <button type="button" class="dado-ponto" aria-label="Resultado 2 de 7"><span></span></button>
-        <button type="button" class="dado-ponto" aria-label="Resultado 3 de 7"><span></span></button>
-        <button type="button" class="dado-ponto" aria-label="Resultado 4 de 7"><span></span></button>
-        <button type="button" class="dado-ponto" aria-label="Resultado 5 de 7"><span></span></button>
-        <button type="button" class="dado-ponto" aria-label="Resultado 6 de 7"><span></span></button>
-        <button type="button" class="dado-ponto" aria-label="Resultado 7 de 7"><span></span></button>
+        <button type="button" class="dado-ponto ativo" aria-label="Resultado 1 de 5" aria-current="true"><span></span></button>
+        <button type="button" class="dado-ponto" aria-label="Resultado 2 de 5"><span></span></button>
+        <button type="button" class="dado-ponto" aria-label="Resultado 3 de 5"><span></span></button>
+        <button type="button" class="dado-ponto" aria-label="Resultado 4 de 5"><span></span></button>
+        <button type="button" class="dado-ponto" aria-label="Resultado 5 de 5"><span></span></button>
       </div>
       <p class="fonte">Inquérito a 145 jovens dos 14 aos 23 anos, realizado entre maio e outubro de 2026.</p>
       <a class="seta" href="estudo.html#ficha">Como foi feito</a>
@@ -99,27 +95,29 @@
       <span>Fonte: <i>A Literacia Política dos Jovens Portugueses</i> (2026), n = 145. Amostra não representativa.</span>
       <a class="seta" href="estudo.html#resultados">Ver todos os resultados</a>
     </div>
-    <div class="teste rv" id="jogo-pm">
+    <div class="teste rv" id="jogo">
       <div>
         <span class="rotulo">Experimente</span>
-        <h3>Como chega alguém a Primeiro-Ministro?</h3>
-        <p class="nota" style="margin-top:10px">Uma das 28 perguntas do inquérito. Responda e compare com os jovens que participaram.</p>
+        <h3 id="jogo-tit">Como chega alguém a Primeiro-Ministro?</h3>
+        <p class="nota" style="margin-top:10px">Perguntas sobre os temas do inquérito. Responda e compare com os jovens que participaram.</p>
+        <button type="button" class="btn alt" id="jogo-outra" style="margin-top:22px">Outra pergunta</button>
       </div>
       <div>
-        <div class="opcoes">
-          <button type="button" class="op" data-certa="0">É eleito nas eleições legislativas</button>
-          <button type="button" class="op" data-certa="1">É nomeado pelo Presidente da República</button>
-          <button type="button" class="op" data-certa="0">É eleito pelos deputados</button>
-          <button type="button" class="op" data-certa="0">Não sei</button>
+        <div class="pq" data-titulo="Como chega alguém a Primeiro-Ministro?">
+          <div class="opcoes"><button type="button" class="op" data-certa="0">É eleito nas eleições legislativas</button><button type="button" class="op" data-certa="1">É nomeado pelo Presidente da República</button><button type="button" class="op" data-certa="0">É eleito pelos deputados</button><button type="button" class="op" data-certa="0">Não sei</button></div>
+          <div class="revela"><p>O Primeiro-Ministro é nomeado pelo Presidente da República, depois de ouvir os partidos. No inquérito, só 18% dos jovens acertaram.</p><div class="barras"><span class="l">Eleito nas eleições legislativas</span><div class="t"><div class="f mau" style="--w:57%"></div></div><span class="v">57%</span><span class="l">Nomeado pelo Presidente</span><div class="t"><div class="f" style="--w:18%"></div></div><span class="v">18%</span><span class="l">Não sei</span><div class="t"><div class="f neutro" style="--w:16%"></div></div><span class="v">16%</span><span class="l">Eleito pelos deputados</span><div class="t"><div class="f mau" style="--w:9%"></div></div><span class="v">9%</span></div></div>
         </div>
-        <div class="revela">
-          <p id="pm-r"></p>
-          <div class="barras">
-            <span class="l">Eleito nas eleições legislativas</span><div class="t"><div class="f mau" style="--w:57%"></div></div><span class="v">57%</span>
-            <span class="l">Nomeado pelo Presidente</span><div class="t"><div class="f" style="--w:18%"></div></div><span class="v">18%</span>
-            <span class="l">Não sei</span><div class="t"><div class="f neutro" style="--w:16%"></div></div><span class="v">16%</span>
-            <span class="l">Eleito pelos deputados</span><div class="t"><div class="f mau" style="--w:9%"></div></div><span class="v">9%</span>
-          </div>
+        <div class="pq" data-titulo="O Governo é eleito?" hidden>
+          <div class="opcoes"><button type="button" class="op" data-certa="0">Sim, nas eleições legislativas</button><button type="button" class="op" data-certa="1">Não, forma-se a partir do Parlamento eleito</button><button type="button" class="op" data-certa="0">Não sei</button></div>
+          <div class="revela"><p>Nas legislativas elegemos os 230 deputados da Assembleia da República. O Governo forma-se a partir daí. No inquérito, 56% dos jovens achavam que o Governo é eleito.</p><div class="barras"><span class="l">Acham que o Governo é eleito</span><div class="t"><div class="f mau" style="--w:56%"></div></div><span class="v">56%</span></div></div>
+        </div>
+        <div class="pq" data-titulo="Quem governa o país?" hidden>
+          <div class="opcoes"><button type="button" class="op" data-certa="0">O Presidente da República</button><button type="button" class="op" data-certa="1">O Governo</button><button type="button" class="op" data-certa="0">A Assembleia da República</button><button type="button" class="op" data-certa="0">Não sei</button></div>
+          <div class="revela"><p>Quem governa é o Governo, chefiado pelo Primeiro-Ministro. O Presidente da República não governa: nomeia o Primeiro-Ministro, promulga ou veta as leis e pode dissolver o Parlamento. No inquérito, 31% dos jovens respondeu Presidente da República.</p><div class="barras"><span class="l">Responderam Presidente da República</span><div class="t"><div class="f mau" style="--w:31%"></div></div><span class="v">31%</span></div></div>
+        </div>
+        <div class="pq" data-titulo="Já leu a Constituição, nem que seja uma parte?" hidden>
+          <div class="opcoes"><button type="button" class="op" data-certa="2">Sim</button><button type="button" class="op" data-certa="2">Não</button></div>
+          <div class="revela"><p>3 em 4 jovens do inquérito nunca a leram. E faz diferença: quem leu teve, em média, 77 pontos em 100. Quem nunca leu ficou nos 64.</p><div class="barras"><span class="l">Leram a Constituição</span><div class="t"><div class="f" style="--w:77%"></div></div><span class="v">77</span><span class="l">Nunca leram</span><div class="t"><div class="f neutro" style="--w:64%"></div></div><span class="v">64</span></div><a class="seta" style="align-self:flex-start" href="https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx" target="_blank" rel="noopener">Ler a Constituição</a></div>
         </div>
       </div>
     </div>
