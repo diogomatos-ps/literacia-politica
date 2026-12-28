@@ -334,7 +334,7 @@ b,strong{font-weight:700}
 .depoimento{border-top:2px solid var(--verde);padding-top:24px;display:flex;flex-direction:column;gap:18px}
 .depoimento blockquote{font-size:19px;line-height:1.55;color:var(--texto)}
 .depoimento figcaption b{display:block;font-size:16px}
-.depoimento figcaption span{font-size:14px;color:var(--texto-2)}
+.depoimento figcaption div span{display:block;font-size:14px;color:var(--texto-2)}
 
 @media (max-width:980px){
   .mapa-grelha{grid-template-columns:1fr}
@@ -388,3 +388,50 @@ b,strong{font-weight:700}
 .form-ok b{color:var(--verde)}
 @media (max-width:980px){.apoiantes{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.apoiantes{grid-template-columns:1fr}.caixa-form > summary{flex-direction:column;align-items:flex-start;padding:20px}.caixa-form > summary .btn{align-self:stretch}}
+
+/* ===== Depoimentos (cartões) ===== */
+.depoimentos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:32px}
+.depoimento{background:#fff;border:1px solid var(--linha);border-top:0;border-radius:var(--raio);padding:30px 28px 26px;display:flex;flex-direction:column;gap:22px;position:relative;box-shadow:0 10px 30px rgba(24,53,43,.06)}
+.depoimento::before{content:"“";position:absolute;top:6px;right:22px;font-size:96px;line-height:1;font-weight:700;color:var(--amarelo);opacity:.9}
+.depoimento blockquote{font-size:19px;line-height:1.55;color:var(--texto);padding-right:52px;flex:1}
+.depoimento figcaption{display:flex;align-items:center;gap:14px;padding-top:18px;border-top:1px solid var(--linha)}
+.depoimento figcaption b{display:block;font-size:16px}
+.depoimento figcaption div span{display:block;font-size:14px;color:var(--texto-2)}
+.depoimento.destaque{grid-column:span 2;background:var(--verde);color:#fff;border:0}
+.depoimento.destaque blockquote{font-size:25px;line-height:1.4;font-weight:600;color:#fff;letter-spacing:-.01em}
+.depoimento.destaque figcaption{border-color:rgba(255,255,255,.2)}
+.depoimento.destaque figcaption div span{color:#C9D6CF}
+.inicial{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;letter-spacing:.02em}
+.vazio-dep{font-size:18px;color:var(--texto-2);margin-bottom:28px;max-width:640px}
+
+/* ===== Apoiantes (faixa escura) ===== */
+.apoio-sec .intro{color:#C9D6CF}
+.apoio-sec .apoio-conta{border-color:var(--amarelo)}
+.apoio-sec .apoio-conta .n{color:var(--amarelo);font-size:72px}
+.apoio-sec .apoio-conta span:last-child{color:#D3DED8}
+.apoio-destaques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:28px}
+.apoio-frase{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--raio);padding:26px;display:flex;flex-direction:column;gap:18px}
+.apoio-frase blockquote{font-size:19px;line-height:1.5;font-weight:500;color:#fff}
+.apoio-frase blockquote::before{content:"“";color:var(--amarelo);font-weight:700;margin-right:2px}
+.apoio-frase blockquote::after{content:"”";color:var(--amarelo);font-weight:700}
+.quem{display:flex;align-items:center;gap:12px}
+.quem b{display:block;font-size:15px;color:#fff}
+.quem div span{display:block;font-size:13px;color:#A9BAB2}
+.apoiantes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:36px}
+.apoiante{display:flex;flex-direction:row;align-items:center;gap:12px;background:#fff;border:0;border-radius:999px;padding:8px 18px 8px 8px;transition:transform .2s}
+.apoiante:hover{transform:translateY(-2px)}
+.apoiante .inicial{width:38px;height:38px;font-size:14px}
+.apoiante div{min-width:0}
+.apoiante b{display:block;font-size:15px;color:var(--texto);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apoiante div span{display:block;font-size:13px;color:var(--texto-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apoio-sec .caixa-form{color:var(--texto)}
+.apoio-sec .caixa-form .btn.prim{background:var(--amarelo);color:var(--verde)}
+@media (max-width:980px){
+  .depoimentos,.apoio-destaques{grid-template-columns:1fr 1fr}
+  .depoimento.destaque{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .depoimentos,.apoio-destaques{grid-template-columns:1fr}
+  .depoimento.destaque blockquote{font-size:21px}
+  .apoio-sec .apoio-conta .n{font-size:56px}
+}
