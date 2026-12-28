@@ -363,3 +363,7 @@ b,strong{font-weight:700}
 .dado-ponto:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
 @keyframes enche{to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.dado-slide{transition:none}.dado-ponto.ativo span::after{animation:none;transform:scaleX(1)}}
+/* Apresentação para escolas */
+.apresentacao{margin-top:28px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid rgba(255,255,255,.25);border-radius:var(--raio);padding:22px 26px}
+.apresentacao div{max-width:640px;font-size:17px;color:#D3DED8}
+.apresentacao b{color:#fff}
