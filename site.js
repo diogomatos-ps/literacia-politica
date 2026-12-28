@@ -143,6 +143,13 @@
       var DGT='https://infogeo.dgterritorio.gov.pt/arcgis/rest/services/Hosted/caop2025_municipios/FeatureServer/1005/query?where=1%3D1&outFields=municipio&outSR=4326&f=geojson&maxAllowableOffset=0.004&geometryPrecision=4';
       d3.json(LOCAL).catch(function(){return d3.json(DGT);}).then(function(geo){
         if(!geo||!geo.features||!geo.features.length)throw new Error('vazio');
+        // os polígonos da DGT vêm com a orientação oposta à que o d3 espera: corrigir
+        geo.features.forEach(function(f){
+          if(!f.geometry||d3.geoArea(f)<=2*Math.PI)return;
+          var g=f.geometry;
+          if(g.type==='Polygon')g.coordinates.forEach(function(r){r.reverse();});
+          else if(g.type==='MultiPolygon')g.coordinates.forEach(function(p){p.forEach(function(r){r.reverse();});});
+        });
         var W=600,H=800;var svg=d3.select(svgEl).attr('viewBox','0 0 '+W+' '+H);
         function nome(f){var p=f.properties||{};return p.municipio||p.Municipio||p.Concelho||p.concelho||p.NAME_2||'';}
         function centro(f){return d3.geoCentroid(f);}
@@ -160,7 +167,7 @@
             .on('mouseleave',function(){document.getElementById('mapa-dica').hidden=true;})
             .on('click',function(ev,f){mostrar(norm(nome(f)));});
         }
-        var gC=svg.append('g');desenhar(cont,d3.geoMercator().fitExtent([[150,10],[W-10,H-10]],{type:'FeatureCollection',features:cont}),gC);
+        var gC=svg.append('g');desenhar(cont,d3.geoMercator().fitExtent([[(aco.length||mad.length)?150:10,10],[W-10,H-10]],{type:'FeatureCollection',features:cont}),gC);
         if(aco.length){svg.append('rect').attr('class','caixa-ilha').attr('x',10).attr('y',20).attr('width',150).attr('height',110);
           svg.append('text').attr('class','rot-ilha').attr('x',16).attr('y',36).text('Açores');
           desenhar(aco,d3.geoMercator().fitExtent([[18,42],[152,124]],{type:'FeatureCollection',features:aco}),svg.append('g'));}
