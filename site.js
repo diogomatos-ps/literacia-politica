@@ -181,15 +181,75 @@
     if(lv)lv.addEventListener('toggle',function(e){if(e.target.open)mostrar(e.target.getAttribute('data-k'));},true);
   }
 
-  if(typeof DEPOIMENTOS!=='undefined'){
-    var ds=DEPOIMENTOS.filter(function(x){return x&&x.texto&&x.nome;}),sec=document.getElementById('depoimentos');
-    if(sec&&ds.length){
-      var e2=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
-      document.getElementById('lista-depoimentos').innerHTML=ds.map(function(x){
-        return '<figure class="depoimento"><blockquote>“'+e2(x.texto)+'”</blockquote><figcaption><b>'+e2(x.nome)+'</b><span>'+[x.funcao,x.escola].filter(Boolean).map(e2).join(' · ')+'</span></figcaption></figure>';}).join('');
-      sec.hidden=false;
-    }
+  /* ===== Depoimentos e apoiantes (aprovados na folha do Google) ===== */
+  var URLF=(typeof FORMULARIOS_URL!=='undefined'&&FORMULARIOS_URL)?FORMULARIOS_URL:'';
+  var MINA=(typeof MINIMO_APOIANTES!=='undefined')?MINIMO_APOIANTES:10;
+  function e3(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function buscar(tipo){
+    if(!URLF)return Promise.resolve([]);
+    return fetch(URLF+'?tipo='+tipo).then(function(r){return r.json();}).then(function(d){return (d&&d.lista)||[];}).catch(function(){return [];});
   }
+
+  // depoimentos: os de dados.js mais os aprovados na folha
+  var secDep=document.getElementById('depoimentos');
+  if(secDep){
+    var locais=(typeof DEPOIMENTOS!=='undefined'?DEPOIMENTOS:[]).filter(function(x){return x&&x.texto&&x.nome;});
+    var houvePalestra=(typeof feitas!=='undefined'&&feitas.length>0);
+    function mostrarDep(lista){
+      var ld=document.getElementById('lista-depoimentos');
+      ld.innerHTML=lista.map(function(x){
+        return '<figure class="depoimento"><blockquote>“'+e3(x.texto)+'”</blockquote><figcaption><b>'+e3(x.nome)+'</b><span>'+[x.funcao,x.escola].filter(Boolean).map(e3).join(' · ')+'</span></figcaption></figure>';}).join('');
+      ld.hidden=!lista.length;
+      if(lista.length||houvePalestra)secDep.hidden=false;
+    }
+    mostrarDep(locais);
+    buscar('depoimentos').then(function(r){if(r.length)mostrarDep(locais.concat(r));});
+  }
+
+  // apoiantes
+  var la2=document.getElementById('lista-apoiantes');
+  if(la2){
+    buscar('subscritores').then(function(lista){
+      if(lista.length>=MINA){
+        document.getElementById('n-apoiantes').textContent=lista.length;
+        document.getElementById('apoio-conta').hidden=false;
+        la2.innerHTML=lista.map(function(x){
+          var sub=[x.funcao,x.instituicao].filter(Boolean).map(e3).join(' · ');
+          return '<div class="apoiante"><b>'+e3(x.nome)+'</b>'+(sub?'<span>'+sub+'</span>':'')+(x.mensagem?'<q>'+e3(x.mensagem)+'</q>':'')+'</div>';}).join('');
+        la2.hidden=false;
+        document.getElementById('apoio-chamada').textContent='Junte o seu nome aos apoiantes';
+      }else{
+        document.getElementById('apoio-chamada').textContent='Seja um dos primeiros a apoiar o projeto';
+      }
+    });
+  }
+
+  // envio dos dois formulários: para a folha, ou por email enquanto não houver folha
+  ['f-apoio','f-depoimento'].forEach(function(id){
+    var f=document.getElementById(id);if(!f)return;
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var d=new FormData(f);d.append('tipo',f.getAttribute('data-tipo'));
+      if(!d.get('maior18'))d.set('maior18','nao');
+      var ok=f.parentNode.querySelector('.form-ok'),bt=f.querySelector('button[type=submit]');
+      if(!URLF){
+        var linhas=[];d.forEach(function(v,k){if(k!=='site'&&k!=='tipo')linhas.push(k+': '+v);});
+        location.href='mailto:diogomatos.ps@gmail.com?subject='+encodeURIComponent(id==='f-apoio'?'Apoio ao projeto Literacia Política':'Depoimento sobre a palestra')+'&body='+encodeURIComponent(linhas.join('\n'));
+        return;
+      }
+      bt.disabled=true;bt.textContent='A enviar…';
+      fetch(URLF,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).then(function(){
+        f.hidden=true;ok.hidden=false;ok.innerHTML=ok.getAttribute('data-ok')||ok.innerHTML;
+      }).catch(function(){
+        bt.disabled=false;bt.textContent='Tentar de novo';
+        ok.hidden=false;ok.innerHTML='<b>Não foi possível enviar.</b> Verifique a ligação à internet ou escreva para diogomatos.ps@gmail.com.';
+      });
+    });
+  });
+
+  // botões que abrem um formulário (ex.: "Apoiar o projeto" no topo)
+  document.querySelectorAll('[data-abre]').forEach(function(a){a.addEventListener('click',function(){
+    var d=document.getElementById(a.getAttribute('data-abre'));if(d)d.open=true;});});
 
   // menu móvel
   var nav=document.getElementById('nav'),mb=document.querySelector('.menu-btn');
