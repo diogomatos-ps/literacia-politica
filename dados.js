@@ -45,7 +45,7 @@ const DEPOIMENTOS = [
    Enquanto estiver vazio, os formulários abrem o email com a mensagem
    escrita, em vez de a guardarem na folha.
    --------------------------------------------------------------------- */
-const FORMULARIOS_URL = "";
+const FORMULARIOS_URL = "https://script.google.com/macros/s/AKfycbwoJ9nJqAGfiuq1zB9Y0jTi4HlYbTZ9cWpKfpnX7pwye1mkCGzYqkJy14lYWJNKvfESfA/exec";
 
 /* A lista de apoiantes só aparece a partir deste número de apoios aprovados.
    Até lá, a secção mostra apenas o convite e o formulário. */
