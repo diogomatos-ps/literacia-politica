@@ -22,7 +22,7 @@
    // { data: "2027-03-15", hora: "10:00", escola: "Nome da escola", concelho: "Concelho", publico: "Turmas do 12.º ano" },
    --------------------------------------------------------------------- */
 const PALESTRAS = [
-   { data: "2026-12-26", hora: "10:00", escola: "Escola Secundária du Bocage", concelho: "Setúbal", publico: "Turmas do 12.º ano" }
+
 ];
 
 
