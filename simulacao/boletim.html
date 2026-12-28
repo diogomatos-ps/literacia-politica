@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Boletim de voto (simulação) | Literacia Política</title>
+<link rel="icon" href="../img/favicon.ico">
+<link rel="stylesheet" href="sim.css">
+</head>
+<body class="b-corpo">
+
+<main class="b-folha">
+  <header class="b-cab">
+    <img class="b-logo" src="../img/logo-verde.png" alt="Literacia Política" width="200" height="72">
+    <p class="b-ficticio">Simulação · boletim fictício</p>
+  </header>
+
+  <div id="b-estado" class="b-msg" role="status">A abrir o boletim…</div>
+
+  <form id="b-form" hidden>
+    <h1 class="b-titulo">Eleição para a Presidência da República</h1>
+    <p class="b-volta" id="b-volta" hidden>2.ª volta</p>
+    <ol class="b-lista" id="b-linhas"></ol>
+    <p class="b-instr">Marca com uma cruz (X) o quadrado do candidato em que votas.</p>
+    <button type="submit" class="b-depositar">Dobrar e depositar na urna</button>
+    <p class="b-erro" id="b-erro" hidden>Sem ligação: o voto não foi depositado. Verifica a internet e tenta de novo.</p>
+    <p class="b-rodape">Boletim de uma simulação nas palestras do projeto Literacia Política. Não é um documento oficial. O voto é secreto: não fica registado quem votou nem em quem.</p>
+  </form>
+</main>
+
+<div class="b-confirma" id="b-confirma" hidden>
+  <div class="b-caixa" role="dialog" aria-modal="true" aria-labelledby="b-conf-t">
+    <h2 id="b-conf-t">Depositar o boletim?</h2>
+    <p id="b-conf-p">Depois de depositado, já não podes alterar o voto.</p>
+    <div class="b-botoes">
+      <button type="button" id="b-voltar" class="b-sec">Voltar ao boletim</button>
+      <button type="button" id="b-sim" class="b-depositar">Depositar</button>
+    </div>
+  </div>
+</div>
+
+<script src="../dados.js"></script>
+<script src="sim.js"></script>
+<script>
+(function () {
+  var sala = (new URLSearchParams(location.search).get('s') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var est = document.getElementById('b-estado'), form = document.getElementById('b-form'), linhas = document.getElementById('b-linhas');
+  var conf = document.getElementById('b-confirma'), atual = null, espera = null, inicio = Date.now();
+  var tok = SIM.obter('sim_tok');
+  if (!tok) { tok = Math.random().toString(36).slice(2) + Date.now().toString(36); SIM.guardar('sim_tok', tok); }
+
+  function mensagem(html, voltar) {
+    form.hidden = true; est.hidden = false; est.innerHTML = html;
+    clearTimeout(espera);
+    if (voltar && Date.now() - inicio < 30 * 60000) espera = setTimeout(carregar, 8000 + Math.random() * 5000);
+  }
+
+  function carregar() {
+    if (!sala) return mensagem('<b>Este endereço não tem mesa de voto.</b><br>Lê de novo o QR code que está no ecrã.');
+    SIM.pedir({ acao: 'estado', sala: sala }).then(function (d) {
+      if (!d || !d.ok || d.nada) return mensagem('<b>A votação ainda não abriu.</b><br>Esta página atualiza-se sozinha.', true);
+      if (SIM.obter('sim_votou_' + d.id)) return mensagem('<b>Já votaste.</b><br>Espera pelos resultados no ecrã. Se houver segunda volta, o boletim novo aparece aqui.', true);
+      if (!d.aberta) return mensagem('<b>As urnas estão fechadas.</b><br>Os resultados vão aparecer no ecrã. Se houver segunda volta, o boletim novo aparece aqui.', true);
+      if (atual && atual.id === d.id && !form.hidden) return;
+      atual = d; desenhar(d);
+    }).catch(function () {
+      mensagem('<b>Sem ligação.</b><br>Verifica a internet. A página volta a tentar sozinha.', true);
+    });
+  }
+
+  function desenhar(d) {
+    document.getElementById('b-volta').hidden = d.volta !== 2;
+    linhas.innerHTML = d.candidatos.map(function (c, i) {
+      return '<li class="b-linha"><span class="b-nome">' + SIM.esc(c.n) + '</span><img class="b-foto" src="silhueta-' + (c.g === 'f' ? 'mulher' : 'homem') + '.png" alt="">' +
+        '<button type="button" class="b-qd" data-i="' + i + '" aria-pressed="false" aria-label="Votar em ' + SIM.esc(c.n) + '"></button></li>';
+    }).join('');
+    est.hidden = true; form.hidden = false;
+  }
+
+  linhas.addEventListener('click', function (e) {
+    var b = e.target.closest('.b-qd'); if (!b) return;
+    var on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on); b.classList.toggle('marcado', on);
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = linhas.querySelectorAll('.marcado').length;
+    document.getElementById('b-conf-p').textContent = (n === 0 ? 'Não marcaste nenhum quadrado: o voto conta como voto em branco. ' :
+      n > 1 ? 'Marcaste mais do que um quadrado: o voto é nulo. ' : '') + 'Depois de depositado, já não podes alterar o voto.';
+    document.getElementById('b-erro').hidden = true;
+    conf.hidden = false; document.getElementById('b-sim').focus();
+  });
+  document.getElementById('b-voltar').addEventListener('click', function () { conf.hidden = true; });
+  document.getElementById('b-sim').addEventListener('click', function () {
+    var bt = this; bt.disabled = true; bt.textContent = 'A depositar…';
+    var voto = [].map.call(linhas.querySelectorAll('.marcado'), function (x) { return x.getAttribute('data-i'); }).join(',');
+    SIM.pedir({ acao: 'votar', id: atual.id, tok: tok, voto: voto }, 5).then(function (d) {
+      conf.hidden = true; bt.disabled = false; bt.textContent = 'Depositar';
+      if (d && d.ok) {
+        SIM.guardar('sim_votou_' + atual.id, '1');
+        mensagem('<span class="b-ok">✓</span><b>Voto depositado.</b><br>Obrigado! Os resultados aparecem no ecrã quando as urnas fecharem.', true);
+      } else if (d && d.erro === 'fechada') {
+        mensagem('<b>As urnas já fecharam.</b><br>O teu voto chegou tarde e não foi contado.', true);
+      } else {
+        mensagem('<b>Não foi possível depositar o voto.</b><br>Tenta de novo daqui a pouco.', true);
+      }
+    }).catch(function () {
+      conf.hidden = true; bt.disabled = false; bt.textContent = 'Depositar';
+      var er = document.getElementById('b-erro'); er.hidden = false;
+    });
+  });
+
+  carregar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mesa de voto | Literacia Política</title>
+<link rel="icon" href="../img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sim.css">
+</head>
+<body class="m-corpo">
+
+<header class="m-topo">
+  <div class="m-marca"><img src="../img/logo-branco.png" alt="Literacia Política" height="44"><em>Simulação</em></div>
+  <span class="m-sala" id="m-sala-lbl"></span>
+</header>
+
+<!-- 1. preparar -->
+<section class="m-ecra" id="e-preparar">
+  <h1>Eleição para a Presidência da República</h1>
+  <p class="m-sub">Escreve o nome dos voluntários e escolhe a silhueta de cada um. A ordem no boletim é sorteada quando abrires a votação.</p>
+  <form id="f-preparar" class="m-form">
+    <div id="m-cands"></div>
+    <div class="m-linha-bt">
+      <button type="button" class="m-alt" id="m-mais">+ Candidato</button>
+      <span class="m-nota">Entre 3 e 6 candidatos. Com 4 ou 5, a segunda volta é provável.</span>
+    </div>
+    <label class="m-campo m-curto">Eleitores inscritos (alunos na sala)
+      <input type="number" name="inscritos" min="1" max="500" inputmode="numeric" required>
+    </label>
+    <label class="m-campo m-curto">Urnas abertas durante
+      <select name="minutos"><option value="2">2 minutos</option><option value="3" selected>3 minutos</option><option value="4">4 minutos</option><option value="5">5 minutos</option></select>
+    </label>
+    <label class="m-campo m-curto" id="m-pin-campo">Código da mesa
+      <input type="password" name="pin" autocomplete="current-password" required>
+    </label>
+    <button type="submit" class="m-prim">Abrir votação</button>
+    <p class="m-erro" id="m-erro" hidden></p>
+  </form>
+</section>
+
+<!-- 2. votação -->
+<section class="m-ecra" id="e-votacao" hidden>
+  <div class="m-voto">
+    <div class="m-qr">
+      <div id="m-qr"></div>
+      <p class="m-url" id="m-url"></p>
+    </div>
+    <div class="m-info">
+      <p class="m-rot" id="m-volta-lbl">Eleição para a Presidência da República</p>
+      <h1>Lê o QR code e vota</h1>
+      <div class="m-relogio" id="m-relogio">3:00</div>
+      <p class="m-conta"><b id="m-n">0</b> <span id="m-n-txt">votos na urna</span></p>
+      <ol class="m-lista" id="m-lista"></ol>
+      <button type="button" class="m-alt m-claro" id="m-fechar">Fechar urnas agora</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3. resultados -->
+<section class="m-ecra" id="e-resultados" hidden>
+  <p class="m-rot" id="r-volta-lbl">Resultados</p>
+  <h1 id="r-titulo">A contar os votos…</h1>
+  <div class="r-numeros" id="r-numeros" hidden>
+    <div><span>Inscritos</span><b id="r-inscritos">0</b></div>
+    <div><span>Votantes</span><b id="r-votantes">0</b><i id="r-votantes-p"></i></div>
+    <div><span>Abstenção</span><b id="r-abstencao">0</b><i id="r-abstencao-p"></i></div>
+    <div><span>Brancos</span><b id="r-brancos">0</b><i id="r-brancos-p"></i></div>
+    <div><span>Nulos</span><b id="r-nulos">0</b><i id="r-nulos-p"></i></div>
+  </div>
+  <div class="r-barras" id="r-barras"></div>
+  <div class="r-veredito" id="r-veredito" hidden></div>
+  <div class="m-linha-bt" id="r-botoes" hidden>
+    <button type="button" class="m-prim" id="r-segunda" hidden>Abrir a 2.ª volta</button>
+    <button type="button" class="m-alt" id="r-nova">Nova eleição</button>
+  </div>
+</section>
+
+<script src="../dados.js"></script>
+<script src="qr.js"></script>
+<script src="sim.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ecras = ['e-preparar', 'e-votacao', 'e-resultados'];
+  function mostrar(id) { ecras.forEach(function (e) { $(e).hidden = e !== id; }); }
+
+  // sala desta mesa: fica guardada neste computador
+  var sala = SIM.obter('sim_sala');
+  if (!sala) { sala = ''; var L = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; for (var i = 0; i < 4; i++) sala += L.charAt(Math.floor(Math.random() * L.length)); SIM.guardar('sim_sala', sala); }
+  $('m-sala-lbl').textContent = 'Mesa ' + sala;
+  var pin = sessionStorage.getItem('sim_pin') || '';
+  if (pin) { $('m-pin-campo').hidden = true; $('f-preparar').pin.required = false; }
+
+  var eleicao = null, minutos = 3, inscritos = 0, relogio = null, sondagem = null, fimEm = 0;
+
+  // ---- preparar ----
+  var caixa = $('m-cands');
+  function campo(v) {
+    var n = caixa.children.length + 1;
+    var d = document.createElement('div'); d.className = 'm-cand';
+    d.innerHTML = '<span class="m-num">' + n + '</span><input type="text" maxlength="40" placeholder="Nome do candidato" value="' + SIM.esc(v || '') + '">' +
+      '<select class="m-g" aria-label="Silhueta"><option value="m">Homem</option><option value="f">Mulher</option></select>' +
+      '<button type="button" class="m-tirar" aria-label="Tirar candidato">×</button>';
+    caixa.appendChild(d); numerar();
+  }
+  function numerar() {
+    [].forEach.call(caixa.children, function (d, i) { d.querySelector('.m-num').textContent = i + 1; });
+    $('m-mais').disabled = caixa.children.length >= 6;
+    caixa.querySelectorAll('.m-tirar').forEach(function (b) { b.disabled = caixa.children.length <= 3; });
+  }
+  caixa.addEventListener('click', function (e) { if (e.target.classList.contains('m-tirar') && caixa.children.length > 3) { e.target.parentNode.remove(); numerar(); } });
+  $('m-mais').addEventListener('click', function () { if (caixa.children.length < 6) { campo(); caixa.lastChild.querySelector('input').focus(); } });
+  for (var k = 0; k < 4; k++) campo();
+
+  function erro(t) { var e = $('m-erro'); e.textContent = t; e.hidden = !t; }
+  var ERROS = { pin: 'Código da mesa errado.', sem_pin: 'Ainda não definiu o código da mesa no Apps Script (PIN_MESA).', candidatos: 'São precisos entre 2 e 6 candidatos.' };
+
+  $('f-preparar').addEventListener('submit', function (e) {
+    e.preventDefault(); erro('');
+    var nomes = [].map.call(caixa.children, function (d) { return { n: d.querySelector('input').value.trim(), g: d.querySelector('.m-g').value }; }).filter(function (x) { return x.n; });
+    if (nomes.length < 3) return erro('Escreve pelo menos 3 candidatos.');
+    if (new Set(nomes.map(function (x) { return x.n.toLowerCase(); })).size !== nomes.length) return erro('Há dois candidatos com o mesmo nome. Acrescenta um apelido ou uma inicial.');
+    inscritos = Number(this.inscritos.value);
+    if (!(inscritos >= 1)) return erro('Indica quantos alunos estão na sala.');
+    if (!SIM.temURL) return erro('Falta o endereço do Apps Script em dados.js (FORMULARIOS_URL).');
+    if (!pin) pin = this.pin.value;
+    minutos = Number(this.minutos.value);
+    abrir(nomes, 1, true);
+  });
+
+  function abrir(nomes, volta, sortear) {
+    var bt = document.querySelector('#f-preparar .m-prim'); bt.disabled = true;
+    $('r-segunda').disabled = true;
+    SIM.pedir({ acao: 'abrir', pin: pin, sala: sala, candidatos: JSON.stringify(nomes), inscritos: inscritos, minutos: minutos, volta: volta, sortear: sortear ? 1 : 0 }).then(function (d) {
+      bt.disabled = false; $('r-segunda').disabled = false;
+      if (!d || !d.ok) { if (d && d.erro === 'pin') { pin = ''; sessionStorage.removeItem('sim_pin'); $('m-pin-campo').hidden = false; } mostrar('e-preparar'); return erro(ERROS[d && d.erro] || 'Não foi possível abrir a votação.'); }
+      sessionStorage.setItem('sim_pin', pin); $('m-pin-campo').hidden = true;
+      eleicao = { id: d.id, volta: volta, candidatos: d.candidatos };
+      iniciarVotacao(d.restam);
+    }).catch(function () { bt.disabled = false; $('r-segunda').disabled = false; mostrar('e-preparar'); erro('Sem ligação ao Apps Script. Verifique a internet.'); });
+  }
+
+  // ---- votação ----
+  function iniciarVotacao(restam) {
+    var url = new URL('boletim.html?s=' + sala, location.href).href;
+    $('m-qr').innerHTML = QR.svg(url, 420);
+    $('m-url').textContent = url.replace(/^https?:\/\//, '');
+    $('m-volta-lbl').textContent = 'Eleição para a Presidência da República' + (eleicao.volta === 2 ? ' · 2.ª volta' : '');
+    $('m-lista').innerHTML = eleicao.candidatos.map(function (c) { return '<li>' + SIM.esc(c.n) + '</li>'; }).join('');
+    $('m-n').textContent = '0'; $('m-n-txt').textContent = 'votos na urna';
+    fimEm = Date.now() + restam;
+    mostrar('e-votacao');
+    clearInterval(relogio); relogio = setInterval(tique, 250); tique();
+    clearInterval(sondagem); sondagem = setInterval(contar, 3000); contar();
+  }
+  function tique() {
+    var s = Math.max(0, Math.ceil((fimEm - Date.now()) / 1000));
+    $('m-relogio').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    $('m-relogio').classList.toggle('fim', s <= 10);
+    if (s === 0) fecharUrnas();
+  }
+  function contar() {
+    SIM.pedir({ acao: 'contagem', pin: pin, id: eleicao.id }, 0).then(function (d) {
+      if (d && d.ok) { $('m-n').textContent = d.total; $('m-n-txt').textContent = (d.total === 1 ? 'voto na urna' : 'votos na urna') + ' · ' + inscritos + ' inscritos'; }
+    }).catch(function () {});
+  }
+  var aFechar = false;
+  function fecharUrnas() {
+    if (aFechar) return; aFechar = true;
+    clearInterval(relogio); clearInterval(sondagem);
+    mostrar('e-resultados'); limparResultados();
+    SIM.pedir({ acao: 'fechar', pin: pin, id: eleicao.id }).then(function () {
+      return SIM.pedir({ acao: 'resultados', pin: pin, id: eleicao.id });
+    }).then(function (r) {
+      aFechar = false;
+      if (!r || !r.ok) { $('r-titulo').textContent = 'Não foi possível obter os resultados.'; $('r-botoes').hidden = false; return; }
+      revelar(r);
+    }).catch(function () { aFechar = false; $('r-titulo').textContent = 'Sem ligação. Não foi possível obter os resultados.'; $('r-botoes').hidden = false; });
+  }
+  $('m-fechar').addEventListener('click', function () { fimEm = Date.now(); tique(); });
+
+  // ---- resultados ----
+  function limparResultados() {
+    $('r-volta-lbl').textContent = 'Resultados' + (eleicao.volta === 2 ? ' · 2.ª volta' : ' · 1.ª volta');
+    $('r-titulo').textContent = 'A contar os votos…';
+    $('r-numeros').hidden = true; $('r-barras').innerHTML = ''; $('r-veredito').hidden = true;
+    $('r-botoes').hidden = true; $('r-segunda').hidden = true;
+  }
+  function revelar(r) {
+    var validos = r.votos.reduce(function (a, b) { return a + b; }, 0);
+    var insc = Math.max(r.inscritos || inscritos || 0, r.total), abst = insc - r.total;
+    $('r-inscritos').textContent = insc;
+    $('r-votantes').textContent = r.total; $('r-votantes-p').textContent = SIM.fmtPct(SIM.pct(r.total, insc));
+    $('r-abstencao').textContent = abst; $('r-abstencao-p').textContent = SIM.fmtPct(SIM.pct(abst, insc));
+    $('r-brancos').textContent = r.brancos; $('r-brancos-p').textContent = SIM.fmtPct(SIM.pct(r.brancos, r.total));
+    $('r-nulos').textContent = r.nulos; $('r-nulos-p').textContent = SIM.fmtPct(SIM.pct(r.nulos, r.total));
+    $('r-titulo').textContent = 'Os votos foram contados';
+    $('r-numeros').hidden = false;
+    var lista = r.candidatos.map(function (c, i) { return { nome: c.n, g: c.g, v: r.votos[i], i: i }; });
+    var ordem = lista.slice().sort(function (a, b) { return b.v - a.v || a.i - b.i; });
+    var max = Math.max(1, ordem[0].v);
+    $('r-barras').innerHTML = ordem.map(function (c) {
+      var p = SIM.pct(c.v, validos);
+      return '<div class="r-barra" data-i="' + c.i + '"><img class="r-ini" src="silhueta-' + (c.g === 'f' ? 'mulher' : 'homem') + '.png" alt=""><span class="r-nome">' + SIM.esc(c.nome) + '</span>' +
+        '<div class="r-pista"><div class="r-enche" style="--w:' + (100 * c.v / max) + '%"></div></div><span class="r-pct">' + SIM.fmtPct(p) + '</span><span class="r-v">' + c.v + (c.v === 1 ? ' voto' : ' votos') + '</span></div>';
+    }).join('');
+    // revela do menos votado para o mais votado
+    var els = [].slice.call(document.querySelectorAll('.r-barra')).reverse();
+    els.forEach(function (el, k) { setTimeout(function () { el.classList.add('in'); }, 900 + k * 1300); });
+    setTimeout(function () { veredito(ordem, validos); }, 900 + els.length * 1300 + 600);
+  }
+  function veredito(ordem, validos) {
+    var v = $('r-veredito'), seg = $('r-segunda'), html;
+    var primeiro = ordem[0], segundo = ordem[1];
+    if (!validos) {
+      html = '<b>Não houve votos válidos.</b> Só votos em branco ou nulos não elegem ninguém.';
+    } else if (eleicao.volta === 1 && primeiro.v * 2 > validos) {
+      html = '<span class="r-rot">Vitória à primeira volta</span><b>' + SIM.esc(primeiro.nome) + '</b> teve mais de metade dos votos válidos (' + SIM.fmtPct(SIM.pct(primeiro.v, validos)) + ') e passa a ser Presidente da República.';
+    } else if (eleicao.volta === 1) {
+      var empatados = ordem.filter(function (c, k) { return k > 0 && c.v === segundo.v; });
+      var nota = '';
+      if (empatados.length > 1) {
+        segundo = empatados[Math.floor(Math.random() * empatados.length)];
+        nota = ' Houve empate no segundo lugar e a simulação sorteou quem passa.';
+      }
+      html = '<span class="r-rot">Há segunda volta</span>Ninguém teve mais de metade dos votos válidos. Passam à segunda volta <b>' + SIM.esc(primeiro.nome) + '</b> e <b>' + SIM.esc(segundo.nome) + '</b>.' + nota;
+      var par = [primeiro, segundo].sort(function (a, b) { return a.i - b.i; }).map(function (c) { return { n: c.nome, g: c.g }; }); // mantém a ordem do boletim
+      document.querySelectorAll('.r-barra').forEach(function (b) { var i = +b.getAttribute('data-i'); if (i === primeiro.i || i === segundo.i) b.classList.add('passa'); });
+      seg.hidden = false;
+      seg.onclick = function () { abrir(par, 2, false); };
+    } else if (primeiro.v === segundo.v) {
+      html = '<span class="r-rot">Empate</span>Os dois candidatos tiveram o mesmo número de votos. Na vida real, a eleição repetia-se.';
+    } else {
+      html = '<span class="r-rot">Vitória à segunda volta</span><b>' + SIM.esc(primeiro.nome) + '</b> ganha a segunda volta e passa a ser Presidente da República, com ' + SIM.fmtPct(SIM.pct(primeiro.v, validos)) + ' dos votos válidos.';
+    }
+    v.innerHTML = html; v.hidden = false;
+    document.querySelectorAll('.r-barra').forEach(function (b) { if (+b.getAttribute('data-i') === primeiro.i && (eleicao.volta === 2 || primeiro.v * 2 > validos) && validos && !(eleicao.volta === 2 && primeiro.v === segundo.v)) b.classList.add('vence'); });
+    $('r-botoes').hidden = false;
+  }
+  $('r-nova').addEventListener('click', function () { clearInterval(relogio); clearInterval(sondagem); eleicao = null; mostrar('e-preparar'); });
+})();
+</script>
+</body>
+</html>
