@@ -241,6 +241,24 @@
     });
   }
 
+  // lista de concelhos: escolher ou escrever para filtrar
+  var dl=document.getElementById('lista-concelhos');
+  if(dl&&typeof CONCELHOS!=='undefined'){
+    dl.innerHTML=CONCELHOS.map(function(c){return '<option value="'+c.replace(/"/g,'&quot;')+'"></option>';}).join('');
+    var normC=function(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();};
+    var mapa={};CONCELHOS.forEach(function(c){mapa[normC(c)]=c;});
+    document.querySelectorAll('input[data-concelho]').forEach(function(inp){
+      function validar(){
+        var v=normC(inp.value);
+        if(!v){inp.setCustomValidity('');return;}
+        if(mapa[v]){inp.value=mapa[v];inp.setCustomValidity('');}
+        else inp.setCustomValidity('Escolha um concelho da lista.');
+      }
+      inp.addEventListener('change',validar);inp.addEventListener('blur',validar);
+      inp.addEventListener('input',function(){inp.setCustomValidity('');});
+    });
+  }
+
   // envio dos dois formulários: para a folha, ou por email enquanto não houver folha
   ['f-apoio','f-depoimento'].forEach(function(id){
     var f=document.getElementById(id);if(!f)return;
