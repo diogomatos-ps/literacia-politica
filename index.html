@@ -54,6 +54,7 @@
       <div class="botoes">
         <a class="btn amar" href="#participar">Participar no projeto</a>
         <a class="btn alt" href="estudo.html">Ver o estudo</a>
+        <a class="btn alt" href="#apoiantes" data-abre="form-apoio">Apoiar o projeto</a>
       </div>
     </div>
     <aside class="dado rv" id="dado-rot" aria-label="Resultados do estudo" aria-roledescription="carrossel">
@@ -180,6 +181,37 @@
   </div>
 </section>
 
+<section class="sec creme" id="apoiantes">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="rotulo">Apoiantes</span>
+      <h2>Quem apoia o projeto</h2>
+      <p class="intro">Pessoas que acham que a literacia política deve ter lugar nas escolas portuguesas. Se também acha, junte o seu nome.</p>
+    </div>
+    <div class="apoio-conta rv" id="apoio-conta" hidden><span class="n" id="n-apoiantes">0</span><span>pessoas já apoiam o projeto</span></div>
+    <div class="apoiantes rv" id="lista-apoiantes" hidden></div>
+    <details class="caixa-form rv" id="form-apoio">
+      <summary><span id="apoio-chamada">Apoiar o projeto</span><span class="btn prim" aria-hidden="true">Apoiar</span></summary>
+      <form class="form" id="f-apoio" data-tipo="subscritores">
+        <label>Nome<input name="nome" required maxlength="80" autocomplete="name"></label>
+        <label><span>Email <span class="opc">(não é publicado)</span></span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <label>Função<input name="funcao" maxlength="80" placeholder="Ex.: professora de História, estudante, investigador"></label>
+        <label>Instituição<input name="instituicao" maxlength="120" placeholder="Escola, universidade, associação…"></label>
+        <label>Concelho<input name="concelho" maxlength="60"></label>
+        <label class="largo"><span>Porque apoia <span class="opc">(opcional)</span></span><textarea name="mensagem" maxlength="280" placeholder="Uma ou duas frases, no máximo 280 caracteres."></textarea></label>
+        <label class="largo check"><span><input type="checkbox" name="maior18" value="sim"> Tenho 18 anos ou mais. <span class="opc">Se não tiver, só o primeiro nome aparece no site.</span></span></label>
+        <label class="largo check"><span><input type="checkbox" name="consentimento" value="sim" required> Autorizo a publicação do meu nome, função e instituição, e da mensagem se a escrevi, no site do projeto. Posso pedir a remoção a qualquer momento para diogomatos.ps@gmail.com.</span></label>
+        <input class="armadilha" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="rodape">
+          <button class="btn prim" type="submit">Enviar apoio</button>
+          <span class="nota">Cada apoio é revisto antes de aparecer no site.</span>
+        </div>
+      </form>
+      <p class="form-ok" hidden data-ok="&lt;b&gt;Obrigado pelo seu apoio.&lt;/b&gt; O seu nome aparece no site depois de revisto."><b>Obrigado pelo seu apoio.</b> O seu nome aparece no site depois de revisto.</p>
+    </details>
+  </div>
+</section>
+
 <section class="sec faixa escuro" id="participar">
   <div class="wrap">
     <div class="cab rv">
@@ -245,8 +277,27 @@
     <div class="cab rv">
       <span class="rotulo">Depoimentos</span>
       <h2>O que dizem as escolas</h2>
+      <p class="intro">Opiniões de professores e alunos que assistiram a uma palestra.</p>
     </div>
     <div class="depoimentos rv" id="lista-depoimentos"></div>
+    <details class="caixa-form rv">
+      <summary><span>Assistiu a uma palestra? Conte como foi.</span><span class="btn alt" aria-hidden="true">Deixar depoimento</span></summary>
+      <form class="form" id="f-depoimento" data-tipo="depoimentos">
+        <label>Nome<input name="nome" required maxlength="80" autocomplete="name"></label>
+        <label><span>Email <span class="opc">(não é publicado)</span></span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <label>Função<input name="funcao" maxlength="80" placeholder="Ex.: professor de Filosofia, aluna do 11.º ano"></label>
+        <label>Escola<input name="escola" required maxlength="120"></label>
+        <label class="largo">Depoimento<textarea name="texto" required maxlength="600" placeholder="O que achou da palestra? (máximo 600 caracteres)"></textarea></label>
+        <label class="largo check"><span><input type="checkbox" name="maior18" value="sim"> Tenho 18 anos ou mais. <span class="opc">Se não tiver, só o primeiro nome aparece no site.</span></span></label>
+        <label class="largo check"><span><input type="checkbox" name="consentimento" value="sim" required> Autorizo a publicação deste depoimento, com o meu nome, função e escola, no site do projeto. Posso pedir a remoção a qualquer momento para diogomatos.ps@gmail.com.</span></label>
+        <input class="armadilha" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="rodape">
+          <button class="btn prim" type="submit">Enviar depoimento</button>
+          <span class="nota">Cada depoimento é revisto antes de aparecer no site.</span>
+        </div>
+      </form>
+      <p class="form-ok" hidden data-ok="&lt;b&gt;Obrigado pelo seu depoimento.&lt;/b&gt; Aparece no site depois de revisto."><b>Obrigado pelo seu depoimento.</b> Aparece no site depois de revisto.</p>
+    </details>
   </div>
 </section>
 
