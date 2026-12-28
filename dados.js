@@ -49,4 +49,4 @@ const FORMULARIOS_URL = "https://script.google.com/macros/s/AKfycbwoJ9nJqAGfiuq1
 
 /* A lista de apoiantes só aparece a partir deste número de apoios aprovados.
    Até lá, a secção mostra apenas o convite e o formulário. */
-const MINIMO_APOIANTES = 10;
+const MINIMO_APOIANTES = 1;
