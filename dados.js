@@ -1,7 +1,7 @@
 /* =====================================================================
    DADOS DO SITE · Literacia Política
    Este é o único ficheiro que precisas de editar para atualizar
-   a agenda, o mapa e os depoimentos.
+   a agenda, o mapa e os formulários.
 
    Regras:
    - Cada entrada fica entre chavetas { } e termina com uma vírgula.
@@ -37,3 +37,16 @@ const PALESTRAS = [
 const DEPOIMENTOS = [
    
 ]
+
+
+/* ---------------------------------------------------------------------
+   FORMULÁRIOS DE APOIO E DE DEPOIMENTOS
+   Endereço da aplicação web do Google Apps Script (termina em /exec).
+   Enquanto estiver vazio, os formulários abrem o email com a mensagem
+   escrita, em vez de a guardarem na folha.
+   --------------------------------------------------------------------- */
+const FORMULARIOS_URL = "";
+
+/* A lista de apoiantes só aparece a partir deste número de apoios aprovados.
+   Até lá, a secção mostra apenas o convite e o formulário. */
+const MINIMO_APOIANTES = 10;
