@@ -44,20 +44,30 @@
     if(!reduz)agendar(DUR);
   }
 
-  // teste do Primeiro-Ministro
-  var ops=document.querySelectorAll('#jogo-pm .op');
-  ops.forEach(function(b){b.addEventListener('click',function(){
-    var certa=b.getAttribute('data-certa')==='1';
-    ops.forEach(function(x){x.disabled=true;
-      if(x.getAttribute('data-certa')==='1')x.classList.add('certa');
-      else if(x!==b)x.classList.add('apagada');});
-    if(!certa)b.classList.add('errada');
-    document.getElementById('pm-r').textContent=certa
-      ?'Resposta certa. No inquérito, só 18% dos jovens acertaram.'
-      :'O Primeiro-Ministro é nomeado pelo Presidente da República, depois de ouvir os partidos. No inquérito, só 18% dos jovens acertaram.';
-    var rev=document.querySelector('#jogo-pm .revela');rev.classList.add('aberta');
-    requestAnimationFrame(function(){rev.classList.add('in');});
-  });});
+  // teste: várias perguntas, a primeira é sorteada
+  var jogo=document.getElementById('jogo');
+  if(jogo){
+    var pqs=jogo.querySelectorAll('.pq'),tit=document.getElementById('jogo-tit'),atual=0;
+    function mostrar(k){
+      pqs[atual].hidden=true;atual=k;var p=pqs[k];p.hidden=false;tit.textContent=p.getAttribute('data-titulo');
+      p.querySelectorAll('.op').forEach(function(x){x.disabled=false;x.classList.remove('certa','errada','apagada');});
+      var r=p.querySelector('.revela');r.classList.remove('aberta','in');
+    }
+    pqs.forEach(function(p){
+      var ops=p.querySelectorAll('.op');
+      ops.forEach(function(b){b.addEventListener('click',function(){
+        var c=b.getAttribute('data-certa');
+        ops.forEach(function(x){x.disabled=true;
+          if(c!=='2'&&x.getAttribute('data-certa')==='1')x.classList.add('certa');
+          else if(x!==b)x.classList.add('apagada');});
+        if(c==='0')b.classList.add('errada');
+        var rev=p.querySelector('.revela');rev.classList.add('aberta');
+        requestAnimationFrame(function(){requestAnimationFrame(function(){rev.classList.add('in');});});
+      });});
+    });
+    mostrar(Math.floor(Math.random()*pqs.length));
+    document.getElementById('jogo-outra').addEventListener('click',function(){mostrar((atual+1)%pqs.length);});
+  }
 
   // botões de participação escolhem o assunto do formulário
   var assunto=document.getElementById('assunto');
