@@ -12,10 +12,7 @@
 <meta property="og:description" content="Projeto independente que estuda o que os jovens portugueses sabem sobre o sistema político e leva esse conhecimento às escolas, com rigor e sem partidarismo.">
 <meta property="og:image" content="img/partilha.jpg">
 <meta name="theme-color" content="#18352B">
-<link rel="icon" href="img/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="img/icone-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="img/icone-192.png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="img/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -59,13 +56,13 @@
     <aside class="dado rv" id="dado-rot" aria-label="Resultados do estudo" aria-roledescription="carrossel">
       <span class="rotulo">Resultados do estudo</span>
       <div class="dado-slides">
-        <div class="dado-slide ativo"><p class="grande">65,5%</p><p>dão nota negativa ao que a escola lhes ensinou sobre política.</p></div>
-        <div class="dado-slide" aria-hidden="true"><p class="grande">3 em 4</p><p>nunca leram a Constituição, nem sequer em parte. Quem a leu teve, em média, 77 pontos em 100. Quem não leu ficou nos 64.</p></div>
-        <div class="dado-slide" aria-hidden="true"><p class="grande">31%</p><p>acham que quem governa o país é o Presidente da República. Quem governa é o Governo, chefiado pelo Primeiro-Ministro.</p></div>
+        <div class="dado-slide ativo"><p class="grande">65,5%</p><p>dos jovens acredita que a escola não lhes ensina o suficiente sobre política.</p></div>
+        <div class="dado-slide" aria-hidden="true"><p class="grande">3 em 4</p><p>jovens nunca leram a Constituição, nem sequer em parte. Quem a leu teve, em média, 77 pontos em 100. Quem não leu ficou nos 64.</p></div>
+        <div class="dado-slide" aria-hidden="true"><p class="grande">31%</p><p>dos jovens acha que quem governa o país é o Presidente da República. Quem governa é o Governo, chefiado pelo Primeiro-Ministro.</p></div>
         <div class="dado-slide" aria-hidden="true"><p class="grande">2 em 3</p><p>jovens acham que o Primeiro-Ministro é eleito. Na verdade, é nomeado pelo Presidente da República.</p></div>
-        <div class="dado-slide" aria-hidden="true"><p class="grande">56%</p><p>acham que o Governo é eleito. Nas legislativas elegemos os 230 deputados e é a partir deles que se forma o Governo.</p></div>
+        <div class="dado-slide" aria-hidden="true"><p class="grande">56%</p><p>dos jovens acha que o Governo é eleito. Nas eleições legislativas elegemos os 230 deputados e é a partir deles que se forma o Governo.</p></div>
         <div class="dado-slide" aria-hidden="true"><p class="grande">60%</p><p>dos jovens que já votaram também acham que o Primeiro-Ministro é eleito.</p></div>
-        <div class="dado-slide" aria-hidden="true"><p class="grande">26%</p><p>acertaram nas perguntas sobre como se forma um Governo. Nas perguntas sobre impostos, foram 92%.</p></div>
+        <div class="dado-slide" aria-hidden="true"><p class="grande">26%</p><p>dos jovens acertou nas perguntas sobre como se forma um Governo. Nas perguntas sobre impostos, foram 92%.</p></div>
       </div>
       <div class="dado-nav">
         <button type="button" class="dado-ponto ativo" aria-label="Resultado 1 de 7" aria-current="true"><span></span></button>
@@ -106,7 +103,7 @@
       </div>
       <div>
         <div class="opcoes">
-          <button type="button" class="op" data-certa="0">É eleito nas legislativas</button>
+          <button type="button" class="op" data-certa="0">É eleito nas eleições legislativas</button>
           <button type="button" class="op" data-certa="1">É nomeado pelo Presidente da República</button>
           <button type="button" class="op" data-certa="0">É eleito pelos deputados</button>
           <button type="button" class="op" data-certa="0">Não sei</button>
@@ -114,7 +111,7 @@
         <div class="revela">
           <p id="pm-r"></p>
           <div class="barras">
-            <span class="l">Eleito nas legislativas</span><div class="t"><div class="f mau" style="--w:57%"></div></div><span class="v">57%</span>
+            <span class="l">Eleito nas eleições legislativas</span><div class="t"><div class="f mau" style="--w:57%"></div></div><span class="v">57%</span>
             <span class="l">Nomeado pelo Presidente</span><div class="t"><div class="f" style="--w:18%"></div></div><span class="v">18%</span>
             <span class="l">Não sei</span><div class="t"><div class="f neutro" style="--w:16%"></div></div><span class="v">16%</span>
             <span class="l">Eleito pelos deputados</span><div class="t"><div class="f mau" style="--w:9%"></div></div><span class="v">9%</span>
@@ -188,7 +185,7 @@
       <p class="intro">O projeto só faz sentido com escolas, professores e alunos. Estas são as formas de participar.</p>
     </div>
     <div class="formas rv">
-      <div class="forma"><span class="idx">1</span><h3>Receber uma palestra na escola</h3><p>Gratuita e com a duração de uma aula. Uma apresentação dos resultados, um teste com as perguntas do inquérito e uma conversa aberta sobre eleições, Governo e Parlamento. Para uma turma ou várias turmas do mesmo ano.</p><a class="btn prim" href="#contacto" data-assunto="Pedir uma palestra na escola">Pedir uma palestra</a></div>
+      <div class="forma"><span class="idx">1</span><h3>Receber uma palestra na escola</h3><p>Uma apresentação dos resultados, um teste com as perguntas do inquérito e uma conversa aberta sobre eleições, Governo e Parlamento. O formato adapta-se ao tempo disponível.</p><a class="btn prim" href="#contacto" data-assunto="Pedir uma palestra na escola">Pedir uma palestra</a></div>
       <div class="forma"><span class="idx">2</span><h3>Participar no próximo inquérito</h3><p>A próxima fase do estudo precisa de mais jovens e de mais escolas. Professores e alunos podem inscrever uma turma.</p><a class="btn prim" href="#contacto" data-assunto="Participar no próximo inquérito">Inscrever uma turma</a></div>
       <div class="forma"><span class="idx">3</span><h3>Acompanhar e divulgar</h3><p>Os resultados só fazem diferença se chegarem a quem aprende, a quem ensina e a quem decide. Acompanhe o projeto e partilhe o estudo.</p><a class="btn alt" href="https://www.instagram.com/diogomatos.ps">Seguir no Instagram</a></div>
     </div>
@@ -200,7 +197,7 @@
     <div class="cab rv">
       <span class="rotulo">Agenda</span>
       <h2>Próximas palestras</h2>
-      <p class="intro">As palestras já marcadas em escolas de todo o país.</p>
+      <p class="intro">As sessões já marcadas em escolas de todo o país.</p>
     </div>
     <div class="agenda rv" id="lista-agenda"></div>
     <div class="agenda-vazia rv" id="agenda-vazia" hidden>
@@ -253,7 +250,7 @@
       <h2>Como o projeto funciona</h2>
     </div>
     <div class="compromissos rv">
-      <div><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0L5 7zM19 7l-3 7a4 4 0 0 0 6 0l-3-7z"/></svg><h3>Imparcialidade</h3><p>Nas palestras explica-se como funciona o sistema político. Não se fala de partidos nem se diz em quem votar.</p></div>
+      <div><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0L5 7zM19 7l-3 7a4 4 0 0 0 6 0l-3-7z"/></svg><h3>Imparcialidade</h3><p>Nas sessões explica-se como funciona o sistema político. Não se fala de partidos nem se diz em quem votar.</p></div>
       <div><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h3>Rigor</h3><p>A metodologia, os resultados e as limitações do estudo estão publicados e podem ser consultados por qualquer pessoa.</p></div>
       <div><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><h3>Transparência</h3><p>É um projeto pessoal, sem financiamento nem orientação institucional. A filiação partidária do autor está declarada no relatório.</p></div>
       <div><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Proteção de dados</h3><p>A base de dados do estudo é anonimizada e só é partilhada mediante pedido fundamentado.</p></div>
@@ -308,10 +305,9 @@
       <h2>Antes de participar</h2>
     </div>
     <div class="faq rv">
-      <details><summary>É uma iniciativa académica / partidária?</summary><div><p>Não. É um projeto pessoal e independente, sem financiamento nem orientação de nenhuma instituição. O autor tem filiação partidária, declarada no relatório do estudo e nesta página. Nas palestras não se fala de partidos nem se diz em quem votar: explica-se como funciona o sistema político.</p></div></details>
-      <details><summary>A quem se destinam as palestras?</summary><div><p>A uma turma inteira ou a várias turmas do mesmo ano, sobretudo do ensino secundário. No mesmo dia podem fazer-se várias palestras seguidas, para chegar a diferentes anos e turmas.</p></div></details>
-      <details><summary>A palestra tem custos para a escola?</summary><div><p>Não. As palestras são completamente gratuitas: é serviço público. A deslocação é assegurada pelo autor, a partir de Setúbal. A escola pode apoiar, se fizer questão. Para escolas mais distantes, convém marcar com mais antecedência.</p></div></details>
-      <details><summary>Quanto tempo dura uma palestra?</summary><div><p>Uma aula.</p></div></details>
+      <details><summary>É uma iniciativa académica / partidária?</summary><div><p>Não. É um projeto pessoal e independente, sem financiamento nem orientação de nenhuma instituição. O autor tem filiação partidária, declarada no relatório do estudo e nesta página. Nas sessões não se fala de partidos nem se diz em quem votar: explica-se como funciona o sistema político.</p></div></details>
+      <details><summary>A quem se destinam as sessões?</summary><div><p>Sobretudo a turmas do ensino secundário, mas podem ser adaptadas a outras idades, a associações de estudantes ou a outros contextos.</p></div></details>
+      <details><summary>Quanto tempo dura uma palestra?</summary><div><p>Depende do tempo que a escola tiver disponível. Pode ocupar uma aula ou ser uma conversa mais curta.</p></div></details>
       <details><summary>Onde posso ver os resultados do estudo?</summary><div><p>Na <a class="seta" href="estudo.html">página do estudo</a>, com a ficha técnica, os principais resultados, o relatório completo e um folheto para jovens.</p></div></details>
       <details><summary>Posso ter acesso aos dados do estudo?</summary><div><p>Sim, mediante pedido fundamentado. A base de dados é anonimizada e cada pedido é analisado individualmente. O pedido faz-se <a class="seta" href="estudo.html#dados">na página do estudo</a>.</p></div></details>
     </div>
