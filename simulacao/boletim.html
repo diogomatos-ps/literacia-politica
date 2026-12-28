@@ -19,15 +19,26 @@
   <div id="b-estado" class="b-msg" role="status">A abrir o boletim…</div>
 
   <form id="b-form" hidden>
-    <h1 class="b-titulo">Eleição para a Presidência da República</h1>
+    <p class="b-circ-info" id="b-circ-info" hidden></p>
+    <h1 class="b-titulo" id="b-titulo">Eleição para a Presidência da República</h1>
     <p class="b-volta" id="b-volta" hidden>2.ª volta</p>
     <ol class="b-lista" id="b-linhas"></ol>
-    <p class="b-instr">Marca com uma cruz (X) o quadrado do candidato em que votas.</p>
+    <p class="b-instr" id="b-instr">Marca com uma cruz (X) o quadrado do candidato em que votas.</p>
+    <button type="button" class="b-sec b-listas-bt" id="b-ver-listas" hidden>Ver listas afixadas</button>
     <button type="submit" class="b-depositar">Dobrar e depositar na urna</button>
     <p class="b-erro" id="b-erro" hidden>Sem ligação: o voto não foi depositado. Verifica a internet e tenta de novo.</p>
     <p class="b-rodape">Boletim de uma simulação nas palestras do projeto Literacia Política. Não é um documento oficial. O voto é secreto: não fica registado quem votou nem em quem.</p>
   </form>
 </main>
+
+<div class="b-confirma" id="b-listas" hidden>
+  <div class="b-caixa b-caixa-listas" role="dialog" aria-modal="true" aria-labelledby="b-listas-t">
+    <h2 id="b-listas-t">Listas candidatas</h2>
+    <p class="b-listas-sub" id="b-listas-sub"></p>
+    <div id="b-listas-corpo"></div>
+    <button type="button" class="b-depositar" id="b-listas-fechar">Voltar ao boletim</button>
+  </div>
+</div>
 
 <div class="b-confirma" id="b-confirma" hidden>
   <div class="b-caixa" role="dialog" aria-modal="true" aria-labelledby="b-conf-t">
@@ -69,7 +80,48 @@
     });
   }
 
+  var circ = 0;
+  function escolherCirculo(d) {
+    var k = 'sim_circ_' + d.id, g = SIM.obter(k);
+    if (g !== null && +g < d.circulos.length) return +g;
+    var tot = d.circulos.reduce(function (a, c) { return a + c.mandatos; }, 0), r = Math.random() * tot, i = 0;
+    for (; i < d.circulos.length - 1; i++) { r -= d.circulos[i].mandatos; if (r < 0) break; }
+    SIM.guardar(k, String(i)); return i;
+  }
+  function desenharAR(d) {
+    circ = escolherCirculo(d);
+    var c = d.circulos[circ];
+    document.body.classList.add('b-ar');
+    var info = document.getElementById('b-circ-info');
+    info.innerHTML = 'Votas no <b>círculo eleitoral ' + SIM.esc(SIM.circuloDe(c.nome)) + '</b>, que elege ' + c.mandatos + (c.mandatos === 1 ? ' deputado' : ' deputados') + '.<span>Número de deputados reduzido para a simulação.</span>';
+    info.hidden = false;
+    document.getElementById('b-titulo').innerHTML = 'Eleição da Assembleia da República<small>Círculo eleitoral ' + SIM.esc(SIM.circuloDe(c.nome)) + '</small>';
+    document.getElementById('b-volta').hidden = true;
+    document.getElementById('b-instr').textContent = 'Marca com uma cruz (X) o quadrado do partido ou coligação em que votas.';
+    linhas.innerHTML = c.ordem.map(function (pi) {
+      var p = d.partidos[pi], P = SIM.PARTIDOS.filter(function (x) { return x.id === p.id; })[0] || {};
+      return '<li class="b-linha b-linha-ar"><span class="b-nome">' + SIM.esc(p.n) + '</span><span class="b-sigla">' + SIM.esc(p.s) + '</span>' +
+        '<span class="b-simb">' + SIM.simbolo(P.id, '#000', 30) + '</span>' +
+        '<button type="button" class="b-qd" data-i="' + pi + '" aria-pressed="false" aria-label="Votar em ' + SIM.esc(p.n) + '"></button></li>';
+    }).join('');
+    var bt = document.getElementById('b-ver-listas'); bt.hidden = false;
+    document.getElementById('b-listas-sub').textContent = 'Círculo eleitoral ' + SIM.circuloDe(c.nome) + ' · ' + c.mandatos + (c.mandatos === 1 ? ' deputado' : ' deputados') + ' (número reduzido para a simulação)';
+    document.getElementById('b-listas-corpo').innerHTML = c.ordem.map(function (pi) {
+      var p = d.partidos[pi], itens = '';
+      for (var k = 0; k < c.mandatos; k++) itens += '<li><span>' + (k + 1) + '.º</span>' + (k === 0 ? (c.cabecas[pi] ? '<b>' + SIM.esc(c.cabecas[pi]) + '</b> · cabeça de lista' : 'Cabeça de lista') : 'Candidato') + '</li>';
+      return '<section class="b-lista-pt"><h3>' + SIM.esc(p.n) + ' <span>' + SIM.esc(p.s) + '</span></h3><ul>' + itens + '</ul></section>';
+    }).join('') + '<p class="b-listas-nota">Na vida real, as listas estão afixadas à porta da assembleia de voto e têm também candidatos suplentes.</p>';
+    est.hidden = true; form.hidden = false;
+  }
+  document.getElementById('b-ver-listas').addEventListener('click', function () { document.getElementById('b-listas').hidden = false; });
+  document.getElementById('b-listas-fechar').addEventListener('click', function () { document.getElementById('b-listas').hidden = true; });
+
   function desenhar(d) {
+    if (d.tipo === 'ar') return desenharAR(d);
+    document.body.classList.remove('b-ar');
+    document.getElementById('b-circ-info').hidden = true; document.getElementById('b-ver-listas').hidden = true;
+    document.getElementById('b-titulo').textContent = 'Eleição para a Presidência da República';
+    document.getElementById('b-instr').textContent = 'Marca com uma cruz (X) o quadrado do candidato em que votas.';
     document.getElementById('b-volta').hidden = d.volta !== 2;
     linhas.innerHTML = d.candidatos.map(function (c, i) {
       return '<li class="b-linha"><span class="b-nome">' + SIM.esc(c.n) + '</span><img class="b-foto" src="silhueta-' + (c.g === 'f' ? 'mulher' : 'homem') + '.png" alt="">' +
@@ -96,7 +148,7 @@
   document.getElementById('b-sim').addEventListener('click', function () {
     var bt = this; bt.disabled = true; bt.textContent = 'A depositar…';
     var voto = [].map.call(linhas.querySelectorAll('.marcado'), function (x) { return x.getAttribute('data-i'); }).join(',');
-    SIM.pedir({ acao: 'votar', id: atual.id, tok: tok, voto: voto }, 5).then(function (d) {
+    SIM.pedir({ acao: 'votar', id: atual.id, tok: tok, voto: voto, circ: circ }, 5).then(function (d) {
       conf.hidden = true; bt.disabled = false; bt.textContent = 'Depositar';
       if (d && d.ok) {
         SIM.guardar('sim_votou_' + atual.id, '1');

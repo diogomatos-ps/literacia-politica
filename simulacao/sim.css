@@ -37,6 +37,27 @@ button:disabled{opacity:.5;cursor:default}
 .b-botoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .b-botoes .b-depositar{padding:14px;font-size:15px}
 
+/* boletim das eleições legislativas */
+.b-circ-info{position:relative;background:#F4F1EA;border-left:4px solid #18352B;padding:10px 12px;font-size:14px;line-height:1.4;margin-bottom:14px}
+.b-circ-info span{display:block;font-size:12px;color:#555;margin-top:2px}
+.b-ar .b-titulo{font-family:"Times New Roman",Times,serif;font-size:16px;border-bottom:2px solid #000}
+.b-titulo small{display:block;font-style:italic;text-transform:none;font-size:14px;margin-top:2px}
+.b-ar .b-linha{border-bottom:1.5px solid #000;padding:7px 2px;gap:8px}
+.b-ar .b-nome{font-family:"Times New Roman",Times,serif;font-size:16px;word-spacing:0}
+.b-sigla{flex:none;width:44px;text-align:center;font-family:"Times New Roman",Times,serif;font-size:15px}
+.b-simb{flex:none;width:40px;height:40px;border:1.5px solid #000;display:flex;align-items:center;justify-content:center;background:#fff}
+.b-ar .b-qd{width:38px;height:38px;margin-left:4px}
+.b-ar .b-qd.marcado::before,.b-ar .b-qd.marcado::after{width:44px}
+.b-listas-bt{position:relative;display:block;width:100%;margin:-4px 0 12px}
+.b-caixa-listas{max-height:86vh;overflow:auto;align-self:center}
+.b-listas-sub{font-size:13px!important;color:#555;margin-bottom:12px!important}
+.b-lista-pt{border-top:1.5px solid #000;padding:10px 0}
+.b-lista-pt h3{font-size:15px;margin-bottom:6px}
+.b-lista-pt h3 span{font-weight:400;color:#555;margin-left:6px}
+.b-lista-pt ul{list-style:none;font-size:14px;line-height:1.6}
+.b-lista-pt li span{display:inline-block;width:30px;color:#555}
+.b-listas-nota{font-size:12px!important;color:#555;border-top:1.5px solid #000;padding-top:10px}
+
 /* ---------- Mesa (projetor) ---------- */
 .m-corpo{--verde:#18352B;--amar:#F2C230;background:var(--verde);color:#fff;font-family:"Inter Tight",Arial,sans-serif;min-height:100vh}
 .m-topo{display:flex;justify-content:space-between;align-items:center;padding:18px 32px}
@@ -107,3 +128,69 @@ button:disabled{opacity:.5;cursor:default}
   .r-ini{width:40px;height:40px;font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){.r-barra,.r-enche{transition:none}.m-relogio.fim{animation:none}}
+
+/* ---------- Mesa: navegação e eleições legislativas ---------- */
+.m-nav{display:flex;gap:6px;background:rgba(255,255,255,.08);border-radius:99px;padding:4px}
+.m-nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:7px 14px;border-radius:99px;opacity:.75}
+.m-nav a[aria-current]{background:#fff;color:var(--verde);opacity:1}
+.m-largo{max-width:none}
+.m-linha-campos{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px}
+.m-circs{display:flex;gap:10px;flex-wrap:wrap}
+.m-circ{background:rgba(255,255,255,.08);border-radius:8px;padding:9px 14px;font-size:14px;opacity:.9}
+.m-circ b{display:block;font-size:17px}
+.m-campo-t{font-size:15px;font-weight:600;margin-bottom:8px}
+.m-campo-t .m-nota{display:block;font-weight:400;margin-top:2px}
+.m-grelha{width:100%;border-collapse:separate;border-spacing:0 6px}
+.m-grelha th{text-align:left;font-size:15px;padding:0 8px 2px}
+.m-grelha th small{display:block;font-weight:400;opacity:.6;font-size:12px}
+.m-grelha td{padding:0 8px 0 0}
+.m-grelha input{font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;width:100%}
+.m-grelha input:focus{outline:2px solid var(--amar);outline-offset:1px}
+.m-pt{display:flex;align-items:center;gap:10px;min-width:220px;padding:4px 10px 4px 0}
+.m-pt span{font-size:13px;opacity:.85}
+.m-pt b{display:block;font-size:16px;opacity:1}
+.m-lista-circ{list-style:none;margin-left:0}
+.c-grelha{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c-cartao{background:#fff;color:#1b2a24;border-radius:14px;padding:18px;opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}
+.c-cartao.in{opacity:1;transform:none}
+.c-cartao header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #18352B;padding-bottom:8px;margin-bottom:6px}
+.c-cartao h2{font-size:22px;font-weight:800}
+.c-cartao header span{font-size:14px;font-weight:700;color:#18352B}
+.c-tab{width:100%;border-collapse:collapse;font-size:16px}
+.c-tab th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#777;text-align:right;padding:4px 4px}
+.c-tab th:nth-child(2){text-align:left}
+.c-tab td{padding:5px 4px;border-bottom:1px solid #eee;text-align:right;vertical-align:middle}
+.c-tab td:first-child{width:28px;text-align:left}
+.c-tab .c-s{text-align:left;font-weight:700}
+.c-tab .c-d b{display:inline-flex;min-width:30px;height:30px;align-items:center;justify-content:center;border-radius:6px;color:#fff;font-weight:800}
+.c-tab tr.c-zero .c-d b{color:#aaa}
+.c-tab tr.c-zero{color:#888}
+.c-extra{font-size:13px;color:#777;margin-top:6px}
+.c-t{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:#18352B;margin-top:12px}
+.c-eleitos{list-style:none;font-size:15px;line-height:1.5;margin-top:4px}
+.c-fora{font-size:13px;color:#9a3b2b;margin-top:8px}
+.h-caixa{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center;margin-top:20px}
+.h-svg{width:100%;height:auto}
+.h-svg circle{animation:entra .4s both}
+.h-total{fill:#fff;font-size:44px;font-weight:800}
+.h-sub{fill:#fff;opacity:.7;font-size:16px}
+.h-legenda{list-style:none;display:flex;flex-direction:column;gap:12px}
+.h-legenda li{display:flex;align-items:center;gap:12px;font-size:20px}
+.h-cor{width:16px;height:16px;border-radius:50%}
+.h-legenda b{flex:1;font-weight:700}
+.h-legenda em{font-style:normal;font-weight:800;font-size:28px}
+.h-nota{font-size:21px;margin-top:22px;max-width:900px;line-height:1.45}
+.h-nota b{color:var(--amar)}
+.k-partidos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 46px}
+.k-pt{display:flex;align-items:center;gap:12px;text-align:left;color:#fff;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.2);border-radius:12px;padding:14px}
+.k-pt span{font-size:14px;opacity:.85}
+.k-pt b{display:block;font-size:17px;opacity:1}
+.k-pt[aria-pressed="true"]{background:var(--c);border-color:#fff}
+.k-barra{position:relative;height:46px;background:rgba(255,255,255,.08);border-radius:8px;overflow:visible}
+.k-enche{display:flex;height:100%;border-radius:8px;overflow:hidden}
+.k-enche span{height:100%;transition:width .4s}
+.k-linha{position:absolute;top:-10px;bottom:-10px;width:3px;background:var(--amar);transform:translateX(-50%)}
+.k-linha span{position:absolute;top:-24px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;color:var(--amar)}
+.k-msg{font-size:22px;margin-top:26px;line-height:1.45;max-width:900px}
+.k-msg.ok{background:#fff;color:var(--verde);border-radius:12px;padding:18px 22px}
+@media (max-width:980px){.c-grelha{grid-template-columns:1fr}.h-caixa{grid-template-columns:1fr}.k-partidos{grid-template-columns:1fr 1fr}.m-nav{display:none}}

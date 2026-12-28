@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mesa de voto · Eleições legislativas | Literacia Política</title>
+<link rel="icon" href="../img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sim.css">
+</head>
+<body class="m-corpo">
+
+<header class="m-topo">
+  <div class="m-marca"><img src="../img/logo-branco.png" alt="Literacia Política" height="44"><em>Simulação</em></div>
+  <nav class="m-nav"><a href="mesa.html">Presidenciais</a><a href="mesa-legislativas.html" aria-current="page">Eleições legislativas</a></nav>
+  <span class="m-sala" id="m-sala-lbl"></span>
+</header>
+
+<!-- 1. preparar -->
+<section class="m-ecra" id="e-preparar">
+  <h1>Eleição da Assembleia da República</h1>
+  <p class="m-sub">Três círculos eleitorais: o distrito da escola e dois distritos sorteados. Os deputados de cada círculo estão reduzidos para a simulação.</p>
+  <form id="f-preparar" class="m-form m-largo">
+    <div class="m-linha-campos">
+      <label class="m-campo m-curto">Distrito da escola
+        <select name="distrito" id="m-distrito"></select>
+      </label>
+      <div class="m-circs" id="m-circs"></div>
+      <button type="button" class="m-alt" id="m-sortear">Sortear outros distritos</button>
+    </div>
+
+    <div class="m-grelha-caixa">
+      <p class="m-campo-t">Cabeças de lista <span class="m-nota">O líder de cada partido concorre pelo distrito da escola. As casas vazias aparecem como "Cabeça de lista".</span></p>
+      <table class="m-grelha">
+        <thead><tr id="m-grelha-cab"></tr></thead>
+        <tbody id="m-grelha-corpo"></tbody>
+      </table>
+    </div>
+
+    <div class="m-linha-campos">
+      <label class="m-campo m-curto">Eleitores inscritos (alunos na sala)
+        <input type="number" name="inscritos" min="1" max="500" inputmode="numeric" required>
+      </label>
+      <label class="m-campo m-curto">Urnas abertas durante
+        <select name="minutos"><option value="2">2 minutos</option><option value="3" selected>3 minutos</option><option value="4">4 minutos</option><option value="5">5 minutos</option></select>
+      </label>
+      <label class="m-campo m-curto" id="m-pin-campo">Código da mesa
+        <input type="password" name="pin" autocomplete="current-password" required>
+      </label>
+    </div>
+    <button type="submit" class="m-prim">Abrir votação</button>
+    <p class="m-erro" id="m-erro" hidden></p>
+  </form>
+</section>
+
+<!-- 2. votação -->
+<section class="m-ecra" id="e-votacao" hidden>
+  <div class="m-voto">
+    <div class="m-qr">
+      <div id="m-qr"></div>
+      <p class="m-url" id="m-url"></p>
+    </div>
+    <div class="m-info">
+      <p class="m-rot">Eleição da Assembleia da República</p>
+      <h1>Lê o QR code e vota</h1>
+      <div class="m-relogio" id="m-relogio">3:00</div>
+      <p class="m-conta"><b id="m-n">0</b> <span id="m-n-txt">votos na urna</span></p>
+      <ul class="m-lista m-lista-circ" id="m-lista"></ul>
+      <button type="button" class="m-alt m-claro" id="m-fechar">Fechar urnas agora</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3. resultados -->
+<section class="m-ecra" id="e-resultados" hidden>
+  <div id="r-passo1">
+    <p class="m-rot">Resultados · Eleição da Assembleia da República</p>
+    <h1 id="r-titulo">A contar os votos…</h1>
+    <div class="r-numeros" id="r-numeros" hidden>
+      <div><span>Inscritos</span><b id="r-inscritos">0</b></div>
+      <div><span>Votantes</span><b id="r-votantes">0</b><i id="r-votantes-p"></i></div>
+      <div><span>Abstenção</span><b id="r-abstencao">0</b><i id="r-abstencao-p"></i></div>
+      <div><span>Brancos</span><b id="r-brancos">0</b><i id="r-brancos-p"></i></div>
+      <div><span>Nulos</span><b id="r-nulos">0</b><i id="r-nulos-p"></i></div>
+    </div>
+    <div class="c-grelha" id="c-grelha"></div>
+  </div>
+
+  <div id="r-passo2" hidden>
+    <p class="m-rot">A nova Assembleia da República</p>
+    <h1 id="h-titulo"></h1>
+    <div class="h-caixa">
+      <div id="h-svg"></div>
+      <ul class="h-legenda" id="h-legenda"></ul>
+    </div>
+    <p class="h-nota" id="h-nota"></p>
+  </div>
+
+  <div id="r-passo3" hidden>
+    <p class="m-rot">Formação do Governo</p>
+    <h1>Que maiorias são possíveis?</h1>
+    <p class="m-sub">Toca nos partidos para os juntar. A maioria absoluta são <b id="k-maioria">8</b> deputados.</p>
+    <div class="k-partidos" id="k-partidos"></div>
+    <div class="k-barra"><div class="k-enche" id="k-enche"></div><div class="k-linha" id="k-linha"><span>Maioria absoluta</span></div></div>
+    <p class="k-msg" id="k-msg">Escolhe um ou mais partidos.</p>
+  </div>
+
+  <div class="m-linha-bt" id="r-botoes" hidden>
+    <button type="button" class="m-prim" id="r-seguinte">Ver a nova Assembleia</button>
+    <button type="button" class="m-alt" id="r-anterior" hidden>Voltar</button>
+    <button type="button" class="m-alt" id="r-nova">Nova eleição</button>
+  </div>
+</section>
+
+<script src="../dados.js"></script>
+<script src="qr.js"></script>
+<script src="sim.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ecras = ['e-preparar', 'e-votacao', 'e-resultados'];
+  function mostrar(id) { ecras.forEach(function (e) { $(e).hidden = e !== id; }); window.scrollTo(0, 0); }
+  var P = SIM.PARTIDOS, MANDATOS = [8, 5, 2];
+
+  var sala = SIM.obter('sim_sala');
+  if (!sala) { sala = ''; var L = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; for (var i = 0; i < 4; i++) sala += L.charAt(Math.floor(Math.random() * L.length)); SIM.guardar('sim_sala', sala); }
+  $('m-sala-lbl').textContent = 'Mesa ' + sala;
+  var pin = sessionStorage.getItem('sim_pin') || '';
+  if (pin) { $('m-pin-campo').hidden = true; $('f-preparar').pin.required = false; }
+
+  // ---- distritos ----
+  var sel = $('m-distrito');
+  sel.innerHTML = SIM.DISTRITOS.map(function (d) { return '<option>' + d + '</option>'; }).join('');
+  sel.value = SIM.obter('sim_distrito') || 'Setúbal';
+  var circulos = [];
+  function sorteio(lista, fora) { var l = lista.filter(function (x) { return fora.indexOf(x) < 0; }); return l[Math.floor(Math.random() * l.length)]; }
+  function sortear() {
+    var escola = sel.value;
+    circulos = [escola, sorteio(SIM.MEDIOS, [escola]), sorteio(SIM.PEQUENOS, [escola])];
+    $('m-circs').innerHTML = circulos.map(function (c, i) { return '<span class="m-circ"><b>' + SIM.esc(c) + '</b>' + MANDATOS[i] + ' deputados' + (i === 0 ? ' · escola' : '') + '</span>'; }).join('');
+    grelhaCab();
+  }
+  sel.addEventListener('change', function () { SIM.guardar('sim_distrito', sel.value); sortear(); });
+  $('m-sortear').addEventListener('click', sortear);
+
+  // ---- grelha das cabeças de lista ----
+  function grelhaCab() {
+    $('m-grelha-cab').innerHTML = '<th>Partido</th>' + circulos.map(function (c, i) { return '<th>' + SIM.esc(c) + '<small>' + (i === 0 ? 'líder do partido' : MANDATOS[i] + ' deputados') + '</small></th>'; }).join('');
+  }
+  $('m-grelha-corpo').innerHTML = P.map(function (p, pi) {
+    return '<tr><td class="m-pt">' + SIM.simbolo(p.id, '#fff', 28) + '<span><b>' + p.n + '</b>' + p.s + '</span></td>' +
+      [0, 1, 2].map(function (ci) { return '<td><input type="text" maxlength="40" data-p="' + pi + '" data-c="' + ci + '" placeholder="Cabeça de lista" aria-label="Cabeça de lista do ' + p.n + '"></td>'; }).join('') + '</tr>';
+  }).join('');
+  sortear();
+
+  var eleicao = null, minutos = 3, inscritos = 0, relogio = null, sondagem = null, fimEm = 0, res = null, passo = 1;
+  function erro(t) { var e = $('m-erro'); e.textContent = t; e.hidden = !t; }
+  var ERROS = { pin: 'Código da mesa errado.', sem_pin: 'Ainda não definiste o código da mesa no Apps Script (PIN_MESA).', dados: 'Faltam dados para abrir a votação.' };
+
+  $('f-preparar').addEventListener('submit', function (e) {
+    e.preventDefault(); erro('');
+    if (!SIM.temURL) return erro('Falta o endereço do Apps Script em dados.js (FORMULARIOS_URL).');
+    inscritos = Number(this.inscritos.value);
+    if (!(inscritos >= 1)) return erro('Indica quantos alunos estão na sala.');
+    if (!pin) pin = this.pin.value;
+    minutos = Number(this.minutos.value);
+    var dados = circulos.map(function (nome, ci) {
+      return { nome: nome, mandatos: MANDATOS[ci], cabecas: P.map(function (p, pi) { return document.querySelector('input[data-p="' + pi + '"][data-c="' + ci + '"]').value.trim(); }) };
+    });
+    var bt = document.querySelector('#f-preparar .m-prim'); bt.disabled = true;
+    SIM.pedir({ acao: 'abrir', tipo: 'ar', pin: pin, sala: sala, partidos: JSON.stringify(P.map(function (p) { return { id: p.id, n: p.n, s: p.s }; })),
+      circulos: JSON.stringify(dados), inscritos: inscritos, minutos: minutos }).then(function (d) {
+      bt.disabled = false;
+      if (!d || !d.ok) { if (d && d.erro === 'pin') { pin = ''; sessionStorage.removeItem('sim_pin'); $('m-pin-campo').hidden = false; } return erro(ERROS[d && d.erro] || 'Não foi possível abrir a votação.'); }
+      sessionStorage.setItem('sim_pin', pin); $('m-pin-campo').hidden = true;
+      eleicao = { id: d.id, circulos: d.circulos };
+      iniciarVotacao(d.restam);
+    }).catch(function () { bt.disabled = false; erro('Sem ligação ao Apps Script. Verifica a internet.'); });
+  });
+
+  // ---- votação ----
+  function iniciarVotacao(restam) {
+    var url = new URL('boletim.html?s=' + sala, location.href).href;
+    $('m-qr').innerHTML = QR.svg(url, 420);
+    $('m-url').textContent = url.replace(/^https?:\/\//, '');
+    $('m-lista').innerHTML = eleicao.circulos.map(function (c) { return '<li><b>' + SIM.esc(c.nome) + '</b> · ' + c.mandatos + ' deputados</li>'; }).join('');
+    $('m-n').textContent = '0'; $('m-n-txt').textContent = 'votos na urna';
+    fimEm = Date.now() + restam; aFechar = false;
+    mostrar('e-votacao');
+    clearInterval(relogio); relogio = setInterval(tique, 250); tique();
+    clearInterval(sondagem); sondagem = setInterval(contar, 3000); contar();
+  }
+  function tique() {
+    var s = Math.max(0, Math.ceil((fimEm - Date.now()) / 1000));
+    $('m-relogio').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    $('m-relogio').classList.toggle('fim', s <= 10);
+    if (s === 0) fecharUrnas();
+  }
+  function contar() {
+    SIM.pedir({ acao: 'contagem', pin: pin, id: eleicao.id }, 0).then(function (d) {
+      if (d && d.ok) { $('m-n').textContent = d.total; $('m-n-txt').textContent = (d.total === 1 ? 'voto na urna' : 'votos na urna') + ' · ' + inscritos + ' inscritos'; }
+    }).catch(function () {});
+  }
+  var aFechar = false;
+  function fecharUrnas() {
+    if (aFechar) return; aFechar = true;
+    clearInterval(relogio); clearInterval(sondagem);
+    mostrar('e-resultados'); irPasso(1); $('r-titulo').textContent = 'A contar os votos…'; $('r-numeros').hidden = true; $('c-grelha').innerHTML = ''; $('r-botoes').hidden = true;
+    SIM.pedir({ acao: 'fechar', pin: pin, id: eleicao.id }).then(function () {
+      return SIM.pedir({ acao: 'resultados', pin: pin, id: eleicao.id });
+    }).then(function (r) {
+      if (!r || !r.ok) { $('r-titulo').textContent = 'Não foi possível obter os resultados.'; $('r-botoes').hidden = false; return; }
+      res = calcular(r); revelarCirculos();
+    }).catch(function () { $('r-titulo').textContent = 'Sem ligação. Não foi possível obter os resultados.'; $('r-botoes').hidden = false; });
+  }
+  $('m-fechar').addEventListener('click', function () { fimEm = Date.now(); tique(); });
+
+  // ---- contas ----
+  function calcular(r) {
+    var tot = r.partidos.map(function () { return 0; }), br = 0, nu = 0;
+    var circs = r.circulos.map(function (c, ci) {
+      var cnt = r.circ[ci], validos = cnt.votos.reduce(function (a, b) { return a + b; }, 0);
+      var lug = SIM.hondt(cnt.votos, c.mandatos);
+      lug.forEach(function (n, i) { tot[i] += n; });
+      br += cnt.brancos; nu += cnt.nulos;
+      return { nome: c.nome, mandatos: c.mandatos, cabecas: c.cabecas, votos: cnt.votos, validos: validos, lugares: lug, sorteio: lug.sorteio, brancos: cnt.brancos, nulos: cnt.nulos, total: cnt.total };
+    });
+    var lugares = tot.reduce(function (a, b) { return a + b; }, 0);
+    return { partidos: r.partidos, circs: circs, total: r.total, brancos: br, nulos: nu, inscritos: Math.max(r.inscritos || inscritos || 0, r.total), deputados: tot, lugares: lugares, maioria: Math.floor(lugares / 2) + 1 };
+  }
+  function cor(pi) { var id = res.partidos[pi].id; var x = P.filter(function (p) { return p.id === id; })[0]; return x ? x.cor : '#888'; }
+  function simb(pi, c, px) { return SIM.simbolo(res.partidos[pi].id, c, px); }
+
+  // ---- passo 1: resultados por círculo ----
+  function revelarCirculos() {
+    var r = res;
+    $('r-inscritos').textContent = r.inscritos;
+    $('r-votantes').textContent = r.total; $('r-votantes-p').textContent = SIM.fmtPct(SIM.pct(r.total, r.inscritos));
+    $('r-abstencao').textContent = r.inscritos - r.total; $('r-abstencao-p').textContent = SIM.fmtPct(SIM.pct(r.inscritos - r.total, r.inscritos));
+    $('r-brancos').textContent = r.brancos; $('r-brancos-p').textContent = SIM.fmtPct(SIM.pct(r.brancos, r.total));
+    $('r-nulos').textContent = r.nulos; $('r-nulos-p').textContent = SIM.fmtPct(SIM.pct(r.nulos, r.total));
+    $('r-titulo').textContent = 'Os votos foram contados';
+    $('r-numeros').hidden = false;
+    // do círculo mais pequeno para o maior
+    var ordem = r.circs.map(function (c, i) { return i; }).sort(function (a, b) { return r.circs[a].mandatos - r.circs[b].mandatos; });
+    $('c-grelha').innerHTML = ordem.map(function (ci) {
+      var c = r.circs[ci];
+      var linhas = r.partidos.map(function (p, pi) { return pi; }).sort(function (a, b) { return c.votos[b] - c.votos[a] || a - b; }).map(function (pi) {
+        var p = r.partidos[pi];
+        return '<tr' + (c.lugares[pi] ? '' : ' class="c-zero"') + '><td>' + simb(pi, cor(pi), 22) + '</td><td class="c-s">' + SIM.esc(p.s) + '</td><td class="c-n">' + c.votos[pi] + '</td><td class="c-p">' + SIM.fmtPct(SIM.pct(c.votos[pi], c.validos)) + '</td>' +
+          '<td class="c-d"><b style="background:' + (c.lugares[pi] ? cor(pi) : 'transparent') + '">' + c.lugares[pi] + '</b></td></tr>';
+      }).join('');
+      var eleitos = r.partidos.map(function (p, pi) {
+        if (!c.lugares[pi]) return '';
+        var nomes = [];
+        for (var k = 0; k < c.lugares[pi]; k++) nomes.push(k === 0 ? (c.cabecas[pi] ? SIM.esc(c.cabecas[pi]) : 'cabeça de lista') : (k + 1) + '.º candidato');
+        return '<li><span style="color:' + cor(pi) + '">●</span> <b>' + SIM.esc(p.s) + ':</b> ' + nomes.join(', ') + '</li>';
+      }).join('');
+      var fora = r.partidos.map(function (p, pi) { return !c.lugares[pi] && c.cabecas[pi] ? SIM.esc(c.cabecas[pi]) + ' (' + SIM.esc(p.s) + ')' : ''; }).filter(Boolean);
+      return '<article class="c-cartao"><header><h2>' + SIM.esc(c.nome) + '</h2><span>' + c.mandatos + ' deputados</span></header>' +
+        '<table class="c-tab"><thead><tr><th></th><th>Partido</th><th>Votos</th><th>%</th><th>Deputados</th></tr></thead><tbody>' + linhas + '</tbody></table>' +
+        '<p class="c-extra">Brancos ' + c.brancos + ' · Nulos ' + c.nulos + '</p>' +
+        (eleitos ? '<p class="c-t">Eleitos</p><ul class="c-eleitos">' + eleitos + '</ul>' : '<p class="c-t">Sem votos válidos: ninguém foi eleito.</p>') +
+        (fora.length ? '<p class="c-fora">Não eleitos: ' + fora.join(', ') + '</p>' : '') +
+        (c.sorteio ? '<p class="c-extra">Houve empate no último lugar entre partidos com os mesmos votos e foi decidido por sorteio.</p>' : '') + '</article>';
+    }).join('');
+    var cards = [].slice.call(document.querySelectorAll('.c-cartao'));
+    cards.forEach(function (el, k) { setTimeout(function () { el.classList.add('in'); }, 600 + k * 1600); });
+    setTimeout(function () { $('r-botoes').hidden = false; }, 600 + cards.length * 1600);
+  }
+
+  // ---- passo 2: hemiciclo ----
+  function hemiciclo() {
+    var r = res, N = r.lugares, W = 560, H = 300, cx = W / 2, cy = H - 24;
+    var filas = N <= 20 ? 2 : N <= 60 ? 4 : 6, raios = [], tot = 0;
+    for (var f = 0; f < filas; f++) { raios.push(150 + f * (100 / Math.max(1, filas - 1))); tot += raios[f]; }
+    var nf = raios.map(function (rr) { return Math.round(N * rr / tot); });
+    nf[filas - 1] += N - nf.reduce(function (a, b) { return a + b; }, 0);
+    var pos = [];
+    raios.forEach(function (rr, f) { var n = nf[f]; for (var k = 0; k < n; k++) { var a = Math.PI * (n === 1 ? 0.5 : k / (n - 1)); pos.push({ a: a, x: cx - rr * Math.cos(a), y: cy - rr * Math.sin(a) }); } });
+    pos.sort(function (a, b) { return a.a - b.a; });
+    var cores = []; r.deputados.forEach(function (n, pi) { for (var k = 0; k < n; k++) cores.push(pi); });
+    var rad = N <= 20 ? 19 : N <= 60 ? 11 : 7;
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="h-svg" role="img" aria-label="Hemiciclo com ' + N + ' deputados">' +
+      pos.map(function (p, k) { var pi = cores[k]; return '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + rad + '" fill="' + (pi == null ? 'rgba(255,255,255,.15)' : cor(pi)) + '" style="animation-delay:' + (k * 70) + 'ms"/>'; }).join('') +
+      '<text x="' + cx + '" y="' + (cy - 26) + '" text-anchor="middle" class="h-total">' + N + '</text><text x="' + cx + '" y="' + (cy) + '" text-anchor="middle" class="h-sub">deputados</text></svg>';
+    $('h-svg').innerHTML = svg;
+    $('h-legenda').innerHTML = r.partidos.map(function (p, pi) {
+      return '<li><span class="h-cor" style="background:' + cor(pi) + '"></span>' + simb(pi, '#fff', 22) + '<b>' + SIM.esc(p.n) + '</b><em>' + r.deputados[pi] + '</em></li>';
+    }).join('');
+    var maior = r.deputados.indexOf(Math.max.apply(null, r.deputados));
+    var abs = r.deputados.some(function (n) { return n >= r.maioria; });
+    $('h-titulo').textContent = abs ? res.partidos[maior].n + ' tem maioria absoluta' : 'Nenhum partido tem maioria absoluta';
+    $('h-nota').innerHTML = 'Maioria absoluta: <b>' + r.maioria + ' deputados</b> em ' + N + '. ' + (abs ? 'Pode governar sozinho, sem depender de outros partidos.' : 'Para governar com estabilidade, o partido mais votado precisa do apoio de outros, ou que eles não se juntem para o rejeitar.');
+  }
+
+  // ---- passo 3: coligações ----
+  var escolhidos = {};
+  function coligacoes() {
+    var r = res; escolhidos = {};
+    $('k-maioria').textContent = r.maioria;
+    $('k-linha').style.left = (100 * r.maioria / r.lugares) + '%';
+    $('k-partidos').innerHTML = r.partidos.map(function (p, pi) {
+      return '<button type="button" class="k-pt" data-pi="' + pi + '" aria-pressed="false" style="--c:' + cor(pi) + '">' + simb(pi, '#fff', 26) + '<span><b>' + SIM.esc(p.n) + '</b>' + r.deputados[pi] + ' deputados</span></button>';
+    }).join('');
+    atualizarK();
+  }
+  $('k-partidos').addEventListener('click', function (e) {
+    var b = e.target.closest('.k-pt'); if (!b) return;
+    var pi = +b.getAttribute('data-pi'); escolhidos[pi] = !escolhidos[pi];
+    b.setAttribute('aria-pressed', !!escolhidos[pi]); atualizarK();
+  });
+  function atualizarK() {
+    var r = res, soma = 0, segs = '';
+    r.partidos.forEach(function (p, pi) { if (escolhidos[pi]) { soma += r.deputados[pi]; segs += '<span style="width:' + (100 * r.deputados[pi] / r.lugares) + '%;background:' + cor(pi) + '"></span>'; } });
+    $('k-enche').innerHTML = segs;
+    var nomes = r.partidos.filter(function (p, pi) { return escolhidos[pi]; }).map(function (p) { return p.s; });
+    var m = $('k-msg');
+    if (!nomes.length) { m.className = 'k-msg'; m.textContent = 'Escolhe um ou mais partidos.'; return; }
+    if (soma >= r.maioria) { m.className = 'k-msg ok'; m.innerHTML = '<b>' + nomes.join(' + ') + ' = ' + soma + ' deputados.</b> ' + (nomes.length === 1 ? 'Tem maioria absoluta sozinho: pode formar Governo sem depender de outros partidos.' : 'Juntos têm maioria absoluta: podem formar Governo ou garantir que o programa do Governo não é rejeitado.'); }
+    else { m.className = 'k-msg'; m.innerHTML = '<b>' + nomes.join(' + ') + ' = ' + soma + ' deputados.</b> Faltam ' + (r.maioria - soma) + ' para a maioria absoluta.'; }
+  }
+
+  // ---- navegação ----
+  function irPasso(n) {
+    passo = n;
+    $('r-passo1').hidden = n !== 1; $('r-passo2').hidden = n !== 2; $('r-passo3').hidden = n !== 3;
+    $('r-seguinte').hidden = n === 3; $('r-anterior').hidden = n === 1;
+    $('r-seguinte').textContent = n === 1 ? 'Ver a nova Assembleia' : 'Procurar uma maioria';
+    if (n === 2) hemiciclo(); if (n === 3) coligacoes();
+    window.scrollTo(0, 0);
+  }
+  $('r-seguinte').addEventListener('click', function () { irPasso(passo + 1); });
+  $('r-anterior').addEventListener('click', function () { irPasso(passo - 1); });
+  $('r-nova').addEventListener('click', function () { clearInterval(relogio); clearInterval(sondagem); eleicao = null; res = null; mostrar('e-preparar'); });
+})();
+</script>
+</body>
+</html>
