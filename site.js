@@ -190,32 +190,49 @@
     return fetch(URLF+'?tipo='+tipo).then(function(r){return r.json();}).then(function(d){return (d&&d.lista)||[];}).catch(function(){return [];});
   }
 
+  // iniciais e cor para cada pessoa
+  var CORES=[['#2E6B4F','#fff'],['#E8742E','#fff'],['#F2C230','#18352B'],['#C00000','#fff'],['#4FB36A','#18352B'],['#18352B','#fff']];
+  function inicial(nome){
+    var p=String(nome||'').trim().split(/\s+/),t=(p[0]||'?').charAt(0)+(p.length>1?p[p.length-1].charAt(0):'');
+    var h=0;for(var i=0;i<nome.length;i++)h=(h*31+nome.charCodeAt(i))>>>0;
+    var c=CORES[h%CORES.length];
+    return '<span class="inicial" aria-hidden="true" style="background:'+c[0]+';color:'+c[1]+'">'+e3(t.toUpperCase())+'</span>';
+  }
+
   // depoimentos: os de dados.js mais os aprovados na folha
   var secDep=document.getElementById('depoimentos');
   if(secDep){
     var locais=(typeof DEPOIMENTOS!=='undefined'?DEPOIMENTOS:[]).filter(function(x){return x&&x.texto&&x.nome;});
-    var houvePalestra=(typeof feitas!=='undefined'&&feitas.length>0);
     function mostrarDep(lista){
       var ld=document.getElementById('lista-depoimentos');
-      ld.innerHTML=lista.map(function(x){
-        return '<figure class="depoimento"><blockquote>“'+e3(x.texto)+'”</blockquote><figcaption><b>'+e3(x.nome)+'</b><span>'+[x.funcao,x.escola].filter(Boolean).map(e3).join(' · ')+'</span></figcaption></figure>';}).join('');
+      ld.innerHTML=lista.map(function(x,i){
+        var sub=[x.funcao,x.escola].filter(Boolean).map(e3).join(' · ');
+        return '<figure class="depoimento'+(i===0&&lista.length>1?' destaque':'')+'"><blockquote>'+e3(x.texto)+'</blockquote><figcaption>'+inicial(x.nome)+'<div><b>'+e3(x.nome)+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div></figcaption></figure>';}).join('');
       ld.hidden=!lista.length;
-      if(lista.length||houvePalestra)secDep.hidden=false;
+      document.getElementById('dep-vazio').hidden=!!lista.length;
     }
     mostrarDep(locais);
     buscar('depoimentos').then(function(r){if(r.length)mostrarDep(locais.concat(r));});
   }
 
-  // apoiantes
+  // apoiantes: frases em destaque e mural de nomes
   var la2=document.getElementById('lista-apoiantes');
   if(la2){
     buscar('subscritores').then(function(lista){
       if(lista.length>=MINA){
         document.getElementById('n-apoiantes').textContent=lista.length;
         document.getElementById('apoio-conta').hidden=false;
-        la2.innerHTML=lista.map(function(x){
+        var comFrase=lista.filter(function(x){return x.mensagem;}).slice(-3).reverse();
+        var dd=document.getElementById('apoio-destaques');
+        if(comFrase.length){
+          dd.innerHTML=comFrase.map(function(x){
+            var sub=[x.funcao,x.instituicao].filter(Boolean).map(e3).join(' · ');
+            return '<figure class="apoio-frase"><blockquote>'+e3(x.mensagem)+'</blockquote><figcaption class="quem">'+inicial(x.nome)+'<div><b>'+e3(x.nome)+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div></figcaption></figure>';}).join('');
+          dd.hidden=false;
+        }
+        la2.innerHTML=lista.slice().reverse().map(function(x){
           var sub=[x.funcao,x.instituicao].filter(Boolean).map(e3).join(' · ');
-          return '<div class="apoiante"><b>'+e3(x.nome)+'</b>'+(sub?'<span>'+sub+'</span>':'')+(x.mensagem?'<q>'+e3(x.mensagem)+'</q>':'')+'</div>';}).join('');
+          return '<div class="apoiante" title="'+e3(x.nome)+(sub?' · '+sub:'')+'">'+inicial(x.nome)+'<div><b>'+e3(x.nome)+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div></div>';}).join('');
         la2.hidden=false;
         document.getElementById('apoio-chamada').textContent='Junte o seu nome aos apoiantes';
       }else{
