@@ -44,11 +44,12 @@
 
 <!-- 2. votação -->
 <section class="m-ecra" id="e-votacao" hidden>
-  <div class="m-voto">
+  <div class="m-voto com-demo">
     <div class="m-qr">
       <div id="m-qr"></div>
       <p class="m-url" id="m-url"></p>
     </div>
+    <div class="m-demo" id="m-demo" aria-label="Como votar"></div>
     <div class="m-info">
       <p class="m-rot" id="m-volta-lbl">Eleição para a Presidência da República</p>
       <h1>Lê o QR code e vota</h1>
@@ -79,9 +80,16 @@
   </div>
 </section>
 
+<footer class="m-rodape">
+  <p>© <span class="m-ano">2026</span> Diogo Matos · Literacia Política. Todos os direitos reservados.</p>
+  <p>Simulação criada para as palestras do projeto Literacia Política. É proibido copiar, modificar ou distribuir esta simulação, no todo ou em parte, sem autorização do autor. Os partidos, candidatos e resultados são fictícios.</p>
+</footer>
+<script>(function(){var a=new Date().getFullYear();document.querySelectorAll('.m-ano').forEach(function(e){e.textContent=a>2026?'2026–'+a:'2026';});})();</script>
+
 <script src="../dados.js"></script>
 <script src="qr.js"></script>
 <script src="sim.js"></script>
+<script src="demo.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -154,6 +162,7 @@
     $('m-n').textContent = '0'; $('m-n-txt').textContent = 'votos na urna';
     fimEm = Date.now() + restam;
     mostrar('e-votacao');
+    DEMO.iniciar($('m-demo'), { tipo: 'pr', volta: eleicao.volta, candidatos: eleicao.candidatos });
     clearInterval(relogio); relogio = setInterval(tique, 250); tique();
     clearInterval(sondagem); sondagem = setInterval(contar, 3000); contar();
   }
@@ -171,7 +180,7 @@
   var aFechar = false;
   function fecharUrnas() {
     if (aFechar) return; aFechar = true;
-    clearInterval(relogio); clearInterval(sondagem);
+    clearInterval(relogio); clearInterval(sondagem); DEMO.parar($('m-demo'));
     mostrar('e-resultados'); limparResultados();
     SIM.pedir({ acao: 'fechar', pin: pin, id: eleicao.id }).then(function () {
       return SIM.pedir({ acao: 'resultados', pin: pin, id: eleicao.id });
