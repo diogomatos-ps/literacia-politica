@@ -5,10 +5,10 @@
 O autor é militante partidário; a filiação está declarada no relatório do estudo. As palestras e a bússola não referem partidos reais.
 
 ## Páginas
-- [Página inicial](https://diogomatos-ps.github.io/literacia-politica/): o projeto, porque existe e como participar
-- [O estudo](https://diogomatos-ps.github.io/literacia-politica/estudo): ficha técnica, resultados, conclusões e documentos
-- [Informação para escolas](https://diogomatos-ps.github.io/literacia-politica/escolas): enquadramento curricular e condições das palestras
-- [Bússola de valores](https://diogomatos-ps.github.io/literacia-politica/bussola): teste anónimo sobre valores políticos
+- [Página inicial](https://literacia-politica.pt/): o projeto, porque existe e como participar
+- [O estudo](https://literacia-politica.pt/estudo): ficha técnica, resultados, conclusões e documentos
+- [Informação para escolas](https://literacia-politica.pt/escolas): enquadramento curricular e condições das palestras
+- [Bússola de valores](https://literacia-politica.pt/bussola): teste anónimo sobre valores políticos
 
 ## Documentos
-- [Relatório do estudo (PDF)](https://diogomatos-ps.github.io/literacia-politica/relatorio-literacia-politica.pdf)
+- [Relatório do estudo (PDF)](https://literacia-politica.pt/relatorio-literacia-politica.pdf)
