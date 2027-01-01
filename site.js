@@ -312,3 +312,31 @@
   }
   addEventListener('scroll',scroll,{passive:true});scroll();
 })();
+// ---- versão móvel: pontos nos carrosséis e formulário de contacto que abre a pedido ----
+(function () {
+  var sel = '.numeros,.colunas,.formas,.razoes,.compromissos,.base-legal,.graficos,.docs,.bs-met';
+  [].forEach.call(document.querySelectorAll(sel), function (c) {
+    var n = c.children.length; if (n < 2) return;
+    var p = document.createElement('div'); p.className = 'carrossel-pontos'; p.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < n; i++) p.appendChild(document.createElement('i'));
+    p.firstChild.className = 'ativo';
+    c.parentNode.insertBefore(p, c.nextSibling);
+    c.addEventListener('scroll', function () {
+      var w = c.children[0].getBoundingClientRect().width + 12, k = Math.round(c.scrollLeft / w);
+      if (c.scrollLeft + c.clientWidth >= c.scrollWidth - 4) k = n - 1;
+      [].forEach.call(p.children, function (d, j) { d.className = j === k ? 'ativo' : ''; });
+    }, { passive: true });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-assunto]'); if (!a) return;
+    var f = document.getElementById('pedido'), b = document.querySelector('.abre-form[data-alvo="pedido"]');
+    if (f) f.classList.add('aberto'); if (b) b.hidden = true;
+  });
+  [].forEach.call(document.querySelectorAll('.abre-form'), function (b) {
+    b.addEventListener('click', function () {
+      var f = document.getElementById(b.getAttribute('data-alvo')); if (!f) return;
+      f.classList.add('aberto'); b.hidden = true;
+      var i = f.querySelector('input'); if (i) i.focus();
+    });
+  });
+})();

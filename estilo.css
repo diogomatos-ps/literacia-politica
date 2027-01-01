@@ -510,3 +510,107 @@ b,strong{font-weight:700}
 .bs-blocos p{font-size:16px;line-height:1.55;color:var(--texto)}
 .bs-blocos .bs-seg p{color:var(--texto-2);font-size:15px}
 .bs-desc{font-size:19px!important;font-weight:600;color:var(--texto)!important}
+
+/* ---- Porquê: razões e o que a escola ganha ---- */
+.razoes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.razoes article{border-top:2px solid var(--verde);padding-top:22px;display:flex;flex-direction:column;gap:10px}
+.razoes .idx{font-size:14px;font-weight:700;color:var(--verde-medio);font-variant-numeric:tabular-nums}
+.razoes h3{font-size:21px}
+.razoes p{color:var(--texto-2);font-size:16.5px}
+.ganha{margin-top:56px;background:var(--creme);border-radius:var(--raio);padding:36px 40px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.ganha-cab{display:flex;flex-direction:column;gap:14px}
+.ganha-cab h3{font-size:26px}
+.ganha-cab .seta{align-self:flex-start}
+.ganha ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.ganha li{position:relative;padding-left:32px;font-size:17px;color:var(--texto-2)}
+.ganha li b{color:var(--texto)}
+.ganha li::before{content:"";position:absolute;left:0;top:.35em;width:18px;height:10px;border-left:2.5px solid var(--verde-medio);border-bottom:2.5px solid var(--verde-medio);transform:rotate(-45deg)}
+@media (max-width:980px){.razoes{grid-template-columns:repeat(2,minmax(0,1fr))}.ganha{grid-template-columns:1fr;gap:24px}}
+
+.so-movel{display:none}
+.carrossel-pontos{display:none}
+
+/* ---- Versão móvel: menos texto de uma vez, secções mais curtas ---- */
+@media (max-width:720px){
+  .so-desktop{display:none!important}
+  .so-movel{display:inline-flex}
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .sec{padding:56px 0}
+  .cab{margin-bottom:26px;gap:12px}
+  h1{font-size:34px}
+  h2{font-size:27px}
+  h3{font-size:19px}
+  .intro{font-size:16.5px;line-height:1.5}
+  .topo{padding:48px 0 44px}
+  .topo .wrap{gap:32px}
+  .topo .texto{gap:20px}
+  .topo .intro{font-size:17px}
+  .botoes{gap:10px}
+  .botoes .btn{padding:12px 18px;font-size:15px}
+  .cabecalho{padding:36px 0 32px}
+  .cabecalho .wrap{gap:28px}
+  .cabecalho .capa{max-width:140px}
+  .meta{gap:14px 20px}
+
+  /* cartões em carrossel: desliza para o lado em vez de descer */
+  .numeros,.colunas,.formas,.razoes,.compromissos,.base-legal,.graficos,.docs,.bs-met{
+    display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;
+    margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none;border-top:0;scroll-padding-left:20px}
+  .numeros::-webkit-scrollbar,.colunas::-webkit-scrollbar,.formas::-webkit-scrollbar,.razoes::-webkit-scrollbar,.compromissos::-webkit-scrollbar,.base-legal::-webkit-scrollbar,.graficos::-webkit-scrollbar,.docs::-webkit-scrollbar,.bs-met::-webkit-scrollbar{display:none}
+  .numeros>*,.colunas>*,.formas>*,.razoes>*,.compromissos>*,.base-legal>*,.graficos>*,.docs>*,.bs-met>*{flex:0 0 84%;scroll-snap-align:start;min-width:0}
+  .carrossel-pontos{display:flex;justify-content:center;gap:6px;margin-top:14px}
+  .carrossel-pontos i{width:6px;height:6px;border-radius:3px;background:var(--linha);transition:width .2s,background .2s}
+  .carrossel-pontos i.ativo{width:18px;background:var(--verde-medio)}
+  .escuro .carrossel-pontos i{background:rgba(255,255,255,.3)}
+  .escuro .carrossel-pontos i.ativo{background:var(--amarelo)}
+
+  .numeros>div,.numeros>div+div{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:20px;gap:8px}
+  .numeros .n{font-size:42px}
+  .numeros p{font-size:15px}
+  .colunas>div,.razoes article{background:var(--papel);border:1px solid var(--linha);border-top:3px solid var(--verde);border-radius:var(--raio);padding:20px}
+  .razoes p,.colunas p{font-size:15px}
+  .compromissos>div,.compromissos>div:nth-child(n){background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:20px;grid-template-columns:36px 1fr}
+  .compromissos p{font-size:15px}
+  .forma{padding:22px}
+  .forma p{font-size:15px}
+  .base-legal article{padding:20px}
+  .grafico{padding:18px}
+  .ganha{margin-top:32px;padding:22px}
+  .ganha-cab h3{font-size:21px}
+  .ganha li{font-size:15px}
+  .fonte-linha{flex-direction:column;align-items:flex-start;gap:8px;font-size:13px}
+
+  /* contacto: o formulário só abre quando se pede */
+  #pedido{display:none}
+  #pedido.aberto{display:grid;margin-top:8px}
+  .contacto{gap:20px}
+  .abre-form{align-self:flex-start}
+
+  /* autor mais compacto */
+  .sobre{gap:20px}
+  .sobre img.foto{width:112px;max-width:112px;aspect-ratio:1;border-radius:50%}
+  .sobre .info{gap:16px}
+  .sobre .lista li{font-size:15px}
+
+  .faq summary{font-size:16px}
+  .conclusoes li{grid-template-columns:40px 1fr;font-size:16px;padding:16px 0}
+  .ficha dd{font-size:16px}
+  .teste{padding:20px}
+  .agenda-vazia{padding:22px}
+  .resumo-escolas{padding:20px}
+  .resumo-escolas li{font-size:15px}
+
+  /* rodapé curto */
+  .rodape-site{padding:44px 0 28px}
+  .rodape-site .grelha{grid-template-columns:1fr 1fr;gap:28px 20px}
+  .rodape-site .grelha>div:first-child{grid-column:1/-1}
+  .rodape-site .grelha>div:last-child{grid-column:1/-1}
+  .rodape-site .fim{margin-top:32px;font-size:12px}
+}
+@media (max-width:720px){
+  #pedido-dados{display:none}
+  #pedido-dados.aberto{display:grid;margin-top:8px}
+  .duas-pedir{gap:24px}
+  .aviso-atualizacao{font-size:14px}
+}
