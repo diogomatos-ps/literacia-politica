@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bússola de valores | Literacia Política</title>
+<meta name="description" content="Um teste simples, com 24 frases sobre valores, para perceberes onde te situas entre esquerda e direita e entre progressista e conservador. Não guarda nenhuma resposta.">
+<meta name="author" content="Diogo Matos">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Literacia Política · Bússola política">
+<meta property="og:description" content="Um teste simples, com 24 frases sobre valores, para perceberes onde te situas. Não guarda nenhuma resposta.">
+<meta property="og:image" content="img/partilha.jpg">
+<meta name="theme-color" content="#18352B">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icone-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Literacia Política, página inicial"><img src="img/logo-verde.png" alt="Literacia Política"></a>
+    <ul id="menu">
+      <li><a href="#teste">O teste</a></li>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="./">O PROJETO</a></li>
+    </ul>
+    <div class="botoes">
+      <a class="btn prim" href="#teste">Fazer o teste</a>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="progresso" id="progresso"></div>
+</header>
+
+<main>
+
+<section class="cabecalho">
+  <div class="wrap">
+    <div class="texto rv">
+      <p class="migalhas"><a href="./">Literacia Política</a> › Bússola política</p>
+      <span class="rotulo">Bússola política</span>
+      <h1>Onde te situas?</h1>
+      <p class="intro">Frases simples sobre valores do dia a dia. Dizes se concordas ou não e, no fim, recebes uma descrição da tua forma de ver a política: mais à esquerda ou à direita, mais progressista ou conservadora.</p>
+      <div class="meta">
+        <div><b>Rápido</b>Cerca de cinco minutos</div>
+        <div><b>Anónimo</b>Nenhuma resposta é guardada</div>
+        <div><b>Sem partidos</b>Só valores e princípios</div>
+      </div>
+      <div class="botoes"><a class="btn prim" href="#teste">Começar</a><a class="btn alt" href="#como-funciona">Como funciona</a></div>
+    </div>
+    <aside class="resumo-escolas rv" aria-label="Antes de começares">
+      <span class="rotulo">Antes de começares</span>
+      <ul>
+        <li>Não há respostas <b>certas nem erradas</b>. Responde o que pensas, não o que achas que devias pensar.</li>
+        <li>O resultado é uma <b>aproximação</b>. Não diz quem és nem em quem deves votar.</li>
+        <li>As tuas respostas ficam <b>só no teu telemóvel ou computador</b> e desaparecem quando fechas a página.</li>
+        <li>Se uma frase não fizer sentido para ti, escolhe <b>"Não sei"</b>.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="sec" id="teste">
+  <div class="wrap">
+    <div class="bs-caixa" id="bs">
+      <div class="bs-pergunta" id="bs-pergunta">
+        <div class="bs-topo"><span id="bs-n">Frase 1 de 24</span><div class="bs-barra"><i id="bs-prog"></i></div></div>
+        <p class="bs-frase" id="bs-frase"></p>
+        <div class="bs-opcoes" id="bs-opcoes">
+          <button type="button" data-v="2">Concordo totalmente</button>
+          <button type="button" data-v="1">Concordo</button>
+          <button type="button" data-v="0">Nem concordo nem discordo</button>
+          <button type="button" data-v="-1">Discordo</button>
+          <button type="button" data-v="-2">Discordo totalmente</button>
+          <button type="button" data-v="x" class="bs-ns">Não sei</button>
+        </div>
+        <button type="button" class="bs-voltar" id="bs-voltar">← Frase anterior</button>
+      </div>
+
+      <div class="bs-resultado" id="bs-resultado" hidden>
+        <div class="bs-res-grelha">
+          <figure class="bs-fig">
+            <svg viewBox="0 0 440 440" id="bs-svg" role="img" aria-label="Bússola com o teu resultado">
+              <rect x="20" y="20" width="400" height="400" fill="#fff" stroke="#DDD8CA"/>
+              <line x1="220" y1="20" x2="220" y2="420" stroke="#18352B" stroke-width="2"/>
+              <line x1="20" y1="220" x2="420" y2="220" stroke="#18352B" stroke-width="2"/>
+              <g class="bs-grade"></g>
+              <rect id="bs-margem" class="bs-margem" rx="8"/>
+              <circle id="bs-ponto" r="11" class="bs-ponto"/>
+              <text x="220" y="14" text-anchor="middle" class="bs-eixo">Conservador</text>
+              <text x="220" y="437" text-anchor="middle" class="bs-eixo">Progressista</text>
+              <text x="26" y="212" class="bs-eixo">Esquerda</text>
+              <text x="414" y="212" text-anchor="end" class="bs-eixo">Direita</text>
+              
+            </svg>
+            <figcaption>O ponto é o teu resultado. A zona sombreada é a margem de confiança: o teu lugar verdadeiro deve estar algures lá dentro.</figcaption>
+          </figure>
+          <div class="bs-texto">
+            <span class="rotulo">O teu resultado</span>
+            <h2 id="bs-titulo"></h2>
+            <p class="bs-desc" id="bs-desc"></p>
+            <div class="bs-blocos">
+              <div><h3>Na economia</h3><p id="bs-de"></p></div>
+              <div><h3>Na sociedade</h3><p id="bs-ds"></p></div>
+              <div class="bs-seg"><h3>Até que ponto podes confiar neste resultado</h3><p id="bs-seg"></p></div>
+            </div>
+            <div class="aviso bs-aviso">
+              <p><b>Lê isto antes de tirares conclusões.</b> Este teste é uma simplificação: reduz ideias políticas a dois eixos e a um pequeno conjunto de frases. Não é um instrumento científico validado, não diz em quem deves votar e não substitui a tua própria reflexão. As opiniões mudam com o tempo e com a informação que vais tendo, e é normal concordar com ideias de vários lados.</p>
+            </div>
+            <div class="botoes"><button type="button" class="btn prim" id="bs-repetir">Repetir o teste</button><a class="btn alt" href="#como-funciona">Como é calculado</a></div>
+            <p class="nota bs-mais">Queres comparar as tuas ideias com as propostas dos partidos? Em período eleitoral, há ferramentas independentes que o fazem com as fontes à vista, como o <a href="https://observador.pt/especiais/como-funciona-o-votometro-do-observador-para-as-legislativas-2024/" target="_blank" rel="noopener">Votómetro do Observador</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec creme" id="como-funciona">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="rotulo">Como funciona</span>
+      <h2>Transparente do princípio ao fim</h2>
+      <p class="intro">Tudo o que o teste faz está explicado aqui: as frases, as contas e os limites.</p>
+    </div>
+    <div class="bs-met rv">
+      <div>
+        <h3>Os dois eixos</h3>
+        <p><b>Esquerda ↔ Direita</b> mede o papel que achas que o Estado deve ter na economia: mais intervenção para reduzir desigualdades ou mais liberdade económica e um Estado mais pequeno.</p>
+        <p><b>Progressista ↔ Conservador</b> mede a tua relação com a mudança: dar mais valor à mudança e à liberdade de cada um viver como quer, ou às tradições, à ordem e à estabilidade.</p>
+      </div>
+      <div>
+        <h3>As contas</h3>
+        <p>Há 12 frases por eixo. Em cada eixo, concordar com metade delas puxa para um lado e concordar com a outra metade puxa para o outro. Assim, quem concorda com tudo fica no centro.</p>
+        <p>Cada resposta vale de −2 a +2. A posição em cada eixo é a média das tuas respostas, numa escala de −10 a +10. As respostas "Não sei" não entram nas contas.</p>
+      </div>
+      <div>
+        <h3>A margem de confiança</h3>
+        <p>Se as tuas respostas num eixo forem coerentes entre si, a margem é pequena. Se forem muito diferentes umas das outras, é maior. É calculada como um intervalo de confiança de 95% da média e nunca é inferior a ±1.</p>
+        <p>Quando a margem inclui o zero, o teste não consegue dizer para que lado tendes nesse eixo e o resultado aparece como "centro".</p>
+      </div>
+      <div>
+        <h3>Limites e privacidade</h3>
+        <p>As frases foram escritas para serem simples, o que obriga a simplificar temas complexos. O teste não foi validado cientificamente e deve ser lido como uma aproximação.</p>
+        <p>As respostas são calculadas no teu dispositivo. Nada é enviado nem guardado.</p>
+      </div>
+    </div>
+    <details class="bs-lista rv">
+      <summary>Ver as 24 frases e para que lado conta cada uma</summary>
+      <table>
+        <thead><tr><th>#</th><th>Frase</th><th>Eixo</th><th>Concordar puxa para</th></tr></thead>
+        <tbody><tr><td>1</td><td>O Estado deve ajudar mais quem tem menos dinheiro.</td><td>Económico</td><td>Esquerda</td></tr><tr><td>2</td><td>As tradições do nosso país devem ser mantidas.</td><td>Valores</td><td>Conservador</td></tr><tr><td>3</td><td>Quem trabalha mais deve poder ganhar muito mais.</td><td>Económico</td><td>Direita</td></tr><tr><td>4</td><td>Cada pessoa deve poder viver como quiser, desde que não faça mal a ninguém.</td><td>Valores</td><td>Progressista</td></tr><tr><td>5</td><td>A saúde e a escola devem ser públicas e gratuitas para todos.</td><td>Económico</td><td>Esquerda</td></tr><tr><td>6</td><td>A escola deve ensinar, acima de tudo, disciplina e respeito pela autoridade.</td><td>Valores</td><td>Conservador</td></tr><tr><td>7</td><td>Os impostos devem ser mais baixos, mesmo que o Estado fique com menos dinheiro.</td><td>Económico</td><td>Direita</td></tr><tr><td>8</td><td>Viver com pessoas de outras culturas torna a sociedade melhor.</td><td>Valores</td><td>Progressista</td></tr><tr><td>9</td><td>Quem ganha mais deve pagar impostos mais elevados.</td><td>Económico</td><td>Esquerda</td></tr><tr><td>10</td><td>A família tradicional é a base da sociedade.</td><td>Valores</td><td>Conservador</td></tr><tr><td>11</td><td>O sucesso de cada pessoa depende sobretudo do seu esforço.</td><td>Económico</td><td>Direita</td></tr><tr><td>12</td><td>As leis devem mudar quando a sociedade muda.</td><td>Valores</td><td>Progressista</td></tr><tr><td>13</td><td>O Estado deve controlar o preço das casas e da energia.</td><td>Económico</td><td>Esquerda</td></tr><tr><td>14</td><td>Quem comete crimes deve ter penas mais duras.</td><td>Valores</td><td>Conservador</td></tr><tr><td>15</td><td>Devia haver menos regras para quem quer abrir uma empresa.</td><td>Económico</td><td>Direita</td></tr><tr><td>16</td><td>Casais do mesmo sexo devem ter os mesmos direitos que os outros casais.</td><td>Valores</td><td>Progressista</td></tr><tr><td>17</td><td>Os comboios e a água devem ser do Estado e não de empresas privadas.</td><td>Económico</td><td>Esquerda</td></tr><tr><td>18</td><td>A religião é importante para a vida das pessoas e da sociedade.</td><td>Valores</td><td>Conservador</td></tr><tr><td>19</td><td>As empresas criam mais empregos quando o Estado se mete menos.</td><td>Económico</td><td>Direita</td></tr><tr><td>20</td><td>Homens e mulheres devem dividir por igual as tarefas de casa.</td><td>Valores</td><td>Progressista</td></tr><tr><td>21</td><td>As grandes empresas devem partilhar mais lucros com os trabalhadores.</td><td>Económico</td><td>Esquerda</td></tr><tr><td>22</td><td>Portugal deve controlar melhor quem entra no país.</td><td>Valores</td><td>Conservador</td></tr><tr><td>23</td><td>Quem recebe apoios do Estado sem trabalhar deve cumprir regras mais apertadas.</td><td>Económico</td><td>Direita</td></tr><tr><td>24</td><td>A escola deve ensinar os alunos a questionar as regras.</td><td>Valores</td><td>Progressista</td></tr></tbody>
+      </table>
+    </details>
+  </div>
+</section>
+
+</main>
+<script>
+(function () {
+  var P = [{"e": "E", "d": -1, "t": "O Estado deve ajudar mais quem tem menos dinheiro."}, {"e": "S", "d": 1, "t": "As tradições do nosso país devem ser mantidas."}, {"e": "E", "d": 1, "t": "Quem trabalha mais deve poder ganhar muito mais."}, {"e": "S", "d": -1, "t": "Cada pessoa deve poder viver como quiser, desde que não faça mal a ninguém."}, {"e": "E", "d": -1, "t": "A saúde e a escola devem ser públicas e gratuitas para todos."}, {"e": "S", "d": 1, "t": "A escola deve ensinar, acima de tudo, disciplina e respeito pela autoridade."}, {"e": "E", "d": 1, "t": "Os impostos devem ser mais baixos, mesmo que o Estado fique com menos dinheiro."}, {"e": "S", "d": -1, "t": "Viver com pessoas de outras culturas torna a sociedade melhor."}, {"e": "E", "d": -1, "t": "Quem ganha mais deve pagar impostos mais elevados."}, {"e": "S", "d": 1, "t": "A família tradicional é a base da sociedade."}, {"e": "E", "d": 1, "t": "O sucesso de cada pessoa depende sobretudo do seu esforço."}, {"e": "S", "d": -1, "t": "As leis devem mudar quando a sociedade muda."}, {"e": "E", "d": -1, "t": "O Estado deve controlar o preço das casas e da energia."}, {"e": "S", "d": 1, "t": "Quem comete crimes deve ter penas mais duras."}, {"e": "E", "d": 1, "t": "Devia haver menos regras para quem quer abrir uma empresa."}, {"e": "S", "d": -1, "t": "Casais do mesmo sexo devem ter os mesmos direitos que os outros casais."}, {"e": "E", "d": -1, "t": "Os comboios e a água devem ser do Estado e não de empresas privadas."}, {"e": "S", "d": 1, "t": "A religião é importante para a vida das pessoas e da sociedade."}, {"e": "E", "d": 1, "t": "As empresas criam mais empregos quando o Estado se mete menos."}, {"e": "S", "d": -1, "t": "Homens e mulheres devem dividir por igual as tarefas de casa."}, {"e": "E", "d": -1, "t": "As grandes empresas devem partilhar mais lucros com os trabalhadores."}, {"e": "S", "d": 1, "t": "Portugal deve controlar melhor quem entra no país."}, {"e": "E", "d": 1, "t": "Quem recebe apoios do Estado sem trabalhar deve cumprir regras mais apertadas."}, {"e": "S", "d": -1, "t": "A escola deve ensinar os alunos a questionar as regras."}];
+  var resp = [], i = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  function mostrar() {
+    $('bs-n').textContent = 'Frase ' + (i + 1) + ' de ' + P.length;
+    $('bs-prog').style.width = (i / P.length * 100) + '%';
+    $('bs-frase').textContent = P[i].t;
+    $('bs-voltar').style.visibility = i ? 'visible' : 'hidden';
+    [].forEach.call($('bs-opcoes').children, function (b) { b.classList.toggle('sel', resp[i] !== undefined && String(resp[i]) === b.dataset.v); });
+  }
+  $('bs-opcoes').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    resp[i] = b.dataset.v === 'x' ? 'x' : Number(b.dataset.v);
+    if (i < P.length - 1) { i++; mostrar(); } else resultado();
+  });
+  $('bs-voltar').addEventListener('click', function () { if (i > 0) { i--; mostrar(); } });
+  $('bs-repetir').addEventListener('click', function () {
+    resp = []; i = 0; $('bs-resultado').hidden = true; $('bs-pergunta').hidden = false; mostrar();
+    $('teste').scrollIntoView({ behavior: 'smooth' });
+  });
+  function eixo(a) {
+    var v = [];
+    P.forEach(function (p, k) { if (p.e === a && typeof resp[k] === 'number') v.push(resp[k] * p.d); });
+    var n = v.length; if (!n) return { n: 0, m: 0, mg: 10 };
+    var med = v.reduce(function (s, x) { return s + x; }, 0) / n;
+    var dp = n > 1 ? Math.sqrt(v.reduce(function (s, x) { return s + (x - med) * (x - med); }, 0) / (n - 1)) : 2;
+    var mg = Math.max(1, Math.min(10, 1.96 * dp / Math.sqrt(n) * 5));
+    return { n: n, m: med * 5, mg: mg };
+  }
+
+  var TXT = {
+    E: {
+      c: 'As tuas respostas ficam perto do centro. Concordas com algumas ideias de quem defende um Estado mais presente na economia e com outras de quem prefere um Estado mais pequeno. É provável que aches que depende do tema: nuns casos o Estado deve ajudar mais, noutros deve deixar as pessoas e as empresas decidir.',
+      n: ['Inclinas-te um pouco para a esquerda. Achas que o Estado tem um papel importante a ajudar quem tem menos, mas não pões de parte a iniciativa de cada pessoa e das empresas.',
+          'Estás claramente à esquerda. Dás importância a que o Estado diminua as diferenças entre quem tem mais e quem tem menos, com serviços públicos fortes, como a saúde e a escola, e com impostos mais elevados para quem ganha mais.',
+          'Estás bem à esquerda. Para ti, o Estado deve ter um papel central: garantir serviços públicos para todos, controlar o que é essencial, como as casas ou a energia, e distribuir melhor a riqueza. Achas que uma sociedade mais igual é o caminho para uma economia melhor.'],
+      p: ['Inclinas-te um pouco para a direita. Dás valor à liberdade de cada pessoa e das empresas, mas aceitas que o Estado ajude em certas situações.',
+          'Estás claramente à direita. Dás importância a que cada pessoa possa ganhar de acordo com o seu esforço, a impostos mais baixos e a menos regras para quem quer criar ou fazer crescer um negócio.',
+          'Estás bem à direita. Para ti, o Estado deve intervir só no que for estritamente necessário e deixar às pessoas e às empresas a liberdade de decidir. Achas que uma economia que cresce é o caminho para uma sociedade melhor.']
+    },
+    S: {
+      c: 'As tuas respostas ficam perto do centro. Dás importância a algumas tradições e regras, mas também tens abertura a mudanças na sociedade. É provável que decidas caso a caso, conforme o tema.',
+      n: ['Inclinas-te um pouco para o lado progressista. Tens abertura a mudanças na sociedade, mesmo que algumas tradições também te digam alguma coisa.',
+          'A tua visão é claramente progressista. Dás importância a que cada pessoa possa viver como quer, à igualdade de direitos e a uma sociedade aberta a diferentes culturas e formas de vida.',
+          'A tua visão é bem progressista. Achas que a sociedade deve estar sempre a evoluir, que as leis devem acompanhar essa mudança e que a liberdade de cada um viver como quer vem em primeiro lugar.'],
+      p: ['Inclinas-te um pouco para o lado conservador. Dás valor às tradições e à ordem, mas aceitas que algumas coisas mudem com o tempo.',
+          'A tua visão é claramente conservadora. Dás importância às tradições, à família, à segurança e ao respeito pelas regras, e preferes que as mudanças na sociedade sejam feitas com cuidado.',
+          'A tua visão é bem conservadora. Achas que as tradições, a família e a autoridade são a base de uma sociedade estável e que devem ser protegidas, mesmo quando a sociedade muda.']
+    }
+  };
+  var RESUMO = {
+    'Esquerda|progressista': 'Defendes um Estado presente na economia e uma sociedade aberta à mudança.',
+    'Esquerda|conservador': 'Defendes um Estado presente na economia e dás valor às tradições e à ordem.',
+    'Direita|progressista': 'Defendes mais liberdade na economia e também mais liberdade para cada um viver como quer.',
+    'Direita|conservador': 'Defendes mais liberdade na economia e dás valor às tradições e à ordem.',
+    'Esquerda|': 'Defendes um Estado presente na economia. Nos valores, ficas entre a tradição e a mudança.',
+    'Direita|': 'Defendes mais liberdade na economia. Nos valores, ficas entre a tradição e a mudança.',
+    '|progressista': 'Na economia, ficas entre os dois lados. Nos valores, tens uma visão aberta à mudança.',
+    '|conservador': 'Na economia, ficas entre os dois lados. Nos valores, dás importância às tradições e à ordem.',
+    '|': 'Concordas com ideias de vários lados, tanto na economia como nos valores. Não é indecisão: muitas pessoas pensam assim.'
+  };
+  function texto(a, r, lado) {
+    if (!lado) return TXT[a].c;
+    var f = Math.abs(r.m), nivel = f < 3.5 ? 0 : f < 6.5 ? 1 : 2;
+    return TXT[a][r.m < 0 ? 'n' : 'p'][nivel];
+  }
+  function fmt(x) { return (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(1).replace('.', ','); }
+  function lado(r, neg, pos) { return (r.m - r.mg <= 0 && r.m + r.mg >= 0) ? null : (r.m < 0 ? neg : pos); }
+  function resultado() {
+    var E = eixo('E'), S = eixo('S');
+    var le = lado(E, 'Esquerda', 'Direita'), ls = lado(S, 'progressista', 'conservador');
+    var t;
+    if (!le && !ls) t = 'Perto do centro';
+    else if (!le) t = 'Centro ' + ls;
+    else if (!ls) t = le + ', ao centro nos valores';
+    else t = le + ' ' + (ls === 'conservador' ? 'conservadora' : ls);
+    $('bs-titulo').textContent = t;
+    $('bs-desc').textContent = RESUMO[(le || '') + '|' + (ls || '')];
+    $('bs-de').textContent = texto('E', E, le);
+    $('bs-ds').textContent = texto('S', S, ls);
+    var mx = Math.max(E.mg, S.mg), poucas = E.n < 8 || S.n < 8;
+    $('bs-seg').textContent = poucas ? 'Respondeste "Não sei" a muitas frases e o teste ficou com pouca informação. Experimenta repetir com calma, escolhendo a opção mais próxima do que pensas.' :
+      mx <= 2 ? 'As tuas respostas foram coerentes entre si, por isso esta descrição deve estar perto do que pensas. A zona amarela no gráfico é pequena: é aí que deves estar.' :
+      mx <= 3.5 ? 'Algumas respostas puxaram para lados diferentes. A descrição dá uma boa ideia, mas não é exata. A zona amarela no gráfico mostra até onde pode ir o teu lugar.' :
+      'As tuas respostas puxaram muitas vezes para lados diferentes. É normal: quer dizer que não encaixas numa só caixa. Lê esta descrição com cuidado e olha para a zona amarela no gráfico, que mostra a incerteza.';
+    var k = 20, x = Math.max(34, Math.min(406, 220 + E.m * k)), y = Math.max(34, Math.min(406, 220 - S.m * k));
+    var r = $('bs-margem');
+    var x0 = Math.max(20, 220 + (E.m - E.mg) * k), x1 = Math.min(420, 220 + (E.m + E.mg) * k);
+    var y0 = Math.max(20, 220 - (S.m + S.mg) * k), y1 = Math.min(420, 220 - (S.m - S.mg) * k);
+    r.setAttribute('x', x0); r.setAttribute('y', y0); r.setAttribute('width', x1 - x0); r.setAttribute('height', y1 - y0);
+    $('bs-ponto').setAttribute('cx', x); $('bs-ponto').setAttribute('cy', y);
+    $('bs-prog').style.width = '100%';
+    $('bs-pergunta').hidden = true; $('bs-resultado').hidden = false;
+    $('bs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  var g = document.querySelector('.bs-grade'), h = '';
+  for (var q = 1; q < 10; q++) { if (q === 5) continue; var p = 20 + q * 40; h += '<line x1="' + p + '" y1="20" x2="' + p + '" y2="420"/><line x1="20" y1="' + p + '" x2="420" y2="' + p + '"/>'; }
+  g.innerHTML = h;
+  mostrar();
+})();
+</script>
+</main>
+
+<footer class="rodape-site">
+  <div class="wrap">
+    <div class="grelha">
+      <div>
+        <img src="img/logo-branco.png" alt="Literacia Política">
+        <p>Projeto pessoal e independente sobre o conhecimento político dos jovens portugueses. Sem financiamento nem orientação institucional.</p>
+      </div>
+      <div>
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="./#projeto">O projeto</a></li>
+          <li><a href="./#participar">Participar</a></li>
+          <li><a href="escolas">Para escolas</a></li>
+          <li><a href="bussola">Bússola política</a></li>
+          <li><a href="./#perguntas">Perguntas frequentes</a></li>
+          <li><a href="./#sobre">Sobre o autor</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Estudo</h4>
+        <ul>
+          <li><a href="estudo#ficha">Ficha técnica</a></li>
+          <li><a href="estudo#resultados">Resultados</a></li>
+          <li><a href="estudo#documentos">Documentos</a></li>
+          <li><a href="estudo#dados">Acesso aos dados</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:diogomatos.ps@gmail.com">diogomatos.ps@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/diogomatos.ps">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@diogomatos.ps">TikTok</a></li>
+          <li><a href="https://www.linkedin.com/in/diogomatos04/">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fim">
+      <span>© 2026 Diogo Matos · Literacia Política</span>
+      <span>A filiação partidária do autor está declarada no relatório do estudo.</span>
+    </div>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
