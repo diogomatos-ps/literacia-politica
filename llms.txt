@@ -1,0 +1,14 @@
+# Literacia Política
+
+> Projeto pessoal e independente de Diogo Matos sobre o conhecimento político dos jovens portugueses. Inclui um estudo com 145 jovens dos 14 aos 23 anos (2026), palestras gratuitas e apartidárias nas escolas e uma bússola de valores.
+
+O autor é militante partidário; a filiação está declarada no relatório do estudo. As palestras e a bússola não referem partidos reais.
+
+## Páginas
+- [Página inicial](https://diogomatos-ps.github.io/literacia-politica/): o projeto, porque existe e como participar
+- [O estudo](https://diogomatos-ps.github.io/literacia-politica/estudo): ficha técnica, resultados, conclusões e documentos
+- [Informação para escolas](https://diogomatos-ps.github.io/literacia-politica/escolas): enquadramento curricular e condições das palestras
+- [Bússola de valores](https://diogomatos-ps.github.io/literacia-politica/bussola): teste anónimo sobre valores políticos
+
+## Documentos
+- [Relatório do estudo (PDF)](https://diogomatos-ps.github.io/literacia-politica/relatorio-literacia-politica.pdf)
